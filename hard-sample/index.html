@@ -71,6 +71,7 @@
       gap: 10px;
       align-items: stretch;
     }
+    .item-with-log { grid-template-columns: auto auto 1fr; }
     a.report-btn {
       display: grid;
       place-items: center;
@@ -91,6 +92,15 @@
       border-color: rgba(94, 224, 199, .75);
       background: rgba(94, 224, 199, .16);
       transform: translateY(-1px);
+    }
+    a.log-btn {
+      border-color: rgba(126, 200, 255, .45);
+      background: rgba(126, 200, 255, .08);
+      color: var(--num);
+    }
+    a.log-btn:hover {
+      border-color: rgba(126, 200, 255, .8);
+      background: rgba(126, 200, 255, .16);
     }
     a.model {
       display: block;
@@ -144,7 +154,7 @@
     }
     .foot code { font-family: var(--mono); color: var(--cyan); font-size: .92em; }
     @media (max-width: 640px) {
-      .item { grid-template-columns: 1fr; }
+      .item, .item-with-log { grid-template-columns: 1fr; }
       a.report-btn { min-height: 44px; }
     }
   </style>
@@ -172,7 +182,7 @@
 
   <div class="stage">
     <h1>Чеклисты по моделям</h1>
-    <p class="lede">«Отчет» — финальный ответ модели из сессии. Карточка модели — оценка по техническому чеклисту. Баллы — на странице рейтинга.</p>
+    <p class="lede">«Отчет» — финальный ответ модели из сессии. «Лог» — рассуждения и вызовы инструментов. Карточка модели — оценка по техническому чеклисту. Баллы — на странице рейтинга.</p>
 
     <div class="links">
       <a class="ref" href="reference.html">Референс-чеклист (пустой)
@@ -229,8 +239,9 @@
           <p class="meta">vllm · сессия <code>ses_fe1dd64a2ffe8qdM3qWu7ni8cq</code></p>
         </a>
       </div>
-      <div class="item">
+      <div class="item item-with-log">
         <a class="report-btn" href="reports/gigachat4-37b.html">Отчет</a>
+        <a class="log-btn report-btn" href="logs/gigachat4-37b.html">Лог</a>
         <a class="model" href="gigachat4-37b.html">
           <p class="name">GigaChat4-37B</p>
           <p class="meta">vllm</p>
