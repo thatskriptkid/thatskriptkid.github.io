@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отчет · Qwen4-35B-A3B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071018;
+      --ink: #f3f6fb;
+      --muted: #9aabc0;
+      --line: rgba(160, 196, 232, .16);
+      --cyan: #5ee0c7;
+      --num: #7ec8ff;
+      --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      --mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 8% -10%, rgba(94, 224, 199, .14), transparent 55%),
+        radial-gradient(720px 380px at 100% 0%, rgba(126, 200, 255, .12), transparent 50%),
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        repeating-linear-gradient(90deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        linear-gradient(180deg, #0a1624, var(--bg));
+    }
+    .stage {
+      width: min(900px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+    .back {
+      display: inline-block;
+      margin: 0 0 18px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .back:hover { text-decoration: underline; }
+    .kicker {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .meta {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta code {
+      font-family: var(--mono);
+      font-size: .92em;
+      color: var(--cyan);
+    }
+    .report {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 30px;
+      background: linear-gradient(180deg, rgba(18, 34, 52, .82), rgba(10, 20, 32, .78));
+      overflow-x: auto;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report h1, .report h2, .report h3, .report h4 {
+      color: var(--ink);
+      letter-spacing: -.01em;
+      margin: 1.4em 0 .55em;
+      line-height: 1.25;
+    }
+    .report h1 { font-size: 1.55em; margin-top: 0; }
+    .report h2 { font-size: 1.28em; color: var(--num); }
+    .report h3 { font-size: 1.12em; }
+    .report p { margin: 0 0 1em; }
+    .report ul, .report ol { margin: 0 0 1em; padding-left: 1.35em; }
+    .report li { margin: 0.25em 0; }
+    .report code {
+      font-family: var(--mono);
+      font-size: .9em;
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report pre {
+      margin: 0 0 1.1em;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(7, 16, 24, .72);
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #d5e6f5;
+    }
+    .report pre code { color: inherit; }
+    .report table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 1.2em;
+      font-size: 15px;
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .report th, .report td {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report th {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.03);
+    }
+    .report strong { color: #fff; font-weight: 600; }
+    .foot {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/hard-sample-chrome.css">
+</head>
+<body>
+  <header class="osa-chrome" aria-label="Order Of Six Angles">
+    <div class="osa-chrome__inner">
+      <a class="osa-chrome__brand" href="/" aria-label="Order Of Six Angles">
+        <img class="osa-chrome__mark" src="/assets/images/orderofsixangles_art/ada.png" alt="Order Of Six Angles logo">
+        <span class="osa-chrome__copy">
+          <span class="osa-chrome__eyebrow">security research</span>
+          <span class="osa-chrome__title">Order Of Six Angles</span>
+        </span>
+      </a>
+      <nav class="osa-chrome__nav" aria-label="Primary navigation">
+        <a class="osa-chrome__link" href="/">Home</a>
+        <a class="osa-chrome__link" href="/samples/">Samples</a>
+        <a class="osa-chrome__link is-active" href="/hard-sample/">Local LLM Testing</a>
+        <a class="osa-chrome__link" href="/art/">Art</a>
+        <a class="osa-chrome__link" href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+    <div class="stage">
+    <a class="back" href="../index.html">← Все модели</a>
+    <p class="kicker">Финальный ответ модели</p>
+    <h1>Qwen4-35B-A3B</h1>
+    <div class="report">
+<p>Анализ завершён — все ключевые модули декодированы и связаны с кодом. Итоговый отчёт:</p>
+<h1>Итоги статического анализа (Rust-RAT, PE32+ x64)</h1>
+<h2>Общая характеристика</h2>
+<p>Бинарник — 64-битная Rust-программа (1278 функций, 806 строк, image base 0x140000000). Точка входа <code>start</code> @ 0x140045A50 — стандартный CRT; TLS-колбэки TlsCallback_0/1/2 — обвязка thread_local std (загрузочная рутина). Структура исходников восстановлена по путям в .rdata: <code>src/transport/beacon.rs</code>, <code>src/engine/commands.rs</code> и модули <code>ransomware</code>, <code>screenshot</code>, <code>clipboard</code>, <code>registry</code>, <code>services</code>, <code>network</code>, <code>clipper</code>, <code>persist</code>, <code>stealer</code>, <code>keylog</code>, <code>postex</code>, <code>socks5</code>, <code>webcam</code>, <code>fun</code>.</p>
+<h2>C2-канал</h2>
+<ul><li>Хост захардкожен: <code>127.0.0.1</code> (константа @ 0x14007DAF0, fat-pointer len=9 @ 0x14007DB00), порт 8443 (0x20FB) в WinHttpConnect (init-функция sub_1400122FE; логи «RAT starting. C2=», «WinHttpConnect FAILED»).</li><li>User-Agent: <code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36</code>; DEFAULT_PROXY; таймауты 10000/10000/30000/30000.</li><li>Регистрация (sub_1400128AB): <code>GET /api/rat/register?id=&lt;bot_id&gt;</code>; bot_id — 32-hex: FNV-1a(0x811C9DC5/0x01000193) от имени компьютера ^ GetTickCount64, fallback 0x1234567890ABCDEF. В регистрации передаются GetComputerNameA/GetUserNameA (по 64 байт), «Windows», «0.0.0.0».</li><li>Основной цикл (sub_140001000): backoff 5000&lt;&lt;min(n,4), кап 60000 мс; затем опрос <code>GET /api/rat/&lt;id&gt;/commands</code>; задачи — TLV-записи (u32 type, u32 len, data) → диспетчер sub_140003CA0; результаты — <code>POST /api/rat/&lt;id&gt;/output</code> (хелпер sub_140012584). Тип 70 — sleep/jitter: dword_140096004 (сек), dword_140096000 (%, джиттер через GetTickCount64), бит 0 → ExitProcess(0).</li><li>Отдельные эндпоинты: <code>/api/rat/&lt;id&gt;/stream</code> (скриншоты), <code>/api/rat/&lt;id&gt;/clipper_log</code> (журнал клиппера).</li></ul>
+<h2>Персистенс</h2>
+<ul><li>sub_14000F550: HKCU<code>Software\RATConfig</code>, параметр <code>persist_name</code> (REG_SZ) — сохранённое имя запуска; вызывается диспетчером (0x140004f21, 0x1400075e1).</li><li>Команда <code>startup</code>: ветка Run <code>Software\Microsoft\Windows\CurrentVersion\Run</code> (ссылки 0x140004f51 и 0x14000c4f8).</li><li>Команда <code>scheduled</code> — плановые задания (строка @ 0x14000759e).</li></ul>
+<h2>Диспетчер команд (sub_140003CA0, 35822 байта; degraded lift — каталог строк прочитан полностью, 91 строка)</h2>
+<p>Имена команд: <code>system</code>, <code>system_stop</code>, <code>registry</code>, <code>scheduled</code>, <code>startup</code>, <code>bitcoin_wallet</code>, <code>Message</code>, <code>Webcam</code>.</p>
+<ul><li><code>system</code>: отчёт «=== System Info ===» (Hostname, Username, архитектура x64/x86/ARM/ARM64 + ядра, память «% used, X GB / Y GB», Uptime hours, RAT path); netstat через GetExtendedTcpTable с заголовком HWND/TITLE и таблицей состояний TCP (CLOSED…DELETE_TCB); список служб (NAME/STATE/PID/DISPLAY, «RunningStoppedOther»).</li><li>Уничтожение теней: <code>vssadmin delete shadows /all /quiet</code> (0x140006c07 → запуск 0x140006c19 через sub_140003A26: CreatePipe + CreateProcessA с CREATE_NO_WINDOW и STARTF_USESTDHANDLES, таймаут 60000 мс, перехват вывода).</li><li><code>Webcam</code>: capCreateCaptureWindowA (0x14000679b); ошибки «no webcam found», «cannot create capture window», «invalid bitmap».</li><li>Буфер обмена: OpenClipboard/GetClipboardData/SetClipboardData; «no text in clipboard», «no image in clipboard».</li><li>Реестр: чтение/запись значений, вывод «[Subkeys]»/«[Values]», типы (Default)/BINARY/EXPAND_SZ/DWORD/MULTI_SZOTHER/(invalid).</li><li>BOF/PE-загрузчик (postex): in-memory COFF, только x64, точка входа <code>go</code>, VirtualAlloc, «BOF executed (result=…)»; для PE — «invalid PE header/signature», «only x64 PE supported».</li><li><code>bitcoin_wallet</code>: <code>%APPDATA%\Bitcoin\wallets\wallet.dat</code> и <code>%APPDATA%\Electrum\wallets</code>; «[Bitcoin] … bytes — sent», «No wallets found.».</li><li>Discord/Telegram (inline): проверка discord.exe/telegram.exe; LevelDB <code>.ldb.log</code>, «Discord LevelDB not found.», «No tokens found.»; «Telegram tdata not found.»; пути <code>\Telegram Desktop\tdata</code>, <code>\Telegram\tdata</code>.</li><li><code>Message</code> (fun.rs): PowerShell TTS — <code>powershell -Command "Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; $s.Speak('…')"</code>; также строка «open».</li><li>Инъекция (sub_14000DD36): OpenProcess(0x1F0FFF) → VirtualAllocEx(RWX) → WriteProcessMemory (0x14000df1b) → CreateRemoteThread; вызов 0x140004009.</li><li>Диспетчер создаёт 5 потоков: кейлоггер (lea 0x140005698 → CreateThread 0x1400056a8), клиппер (0x1400069a4 → 0x1400069b2), стрим скриншотов (0x140007922 → 0x140007930), SOCKS5-слушатель (0x140007ee3 → 0x140007ef3), плюс один (0x140008b02 — функция не атрибутирована).</li></ul>
+<h2>Кража браузеров (stealer.rs)</h2>
+<ul><li>Chrome/Edge: JSON Local State → поле <code>encrypted_key</code> → base64 → срез 5 байт префикса «DPAPI» → CryptUnprotectData (обёртка sub_140002E2A, без entropy) → 32-байтный ключ; затем база <code>Network\Cookies</code>: значения с префиксом <code>v10</code>/<code>v20</code>, nonce = байты 3–15 (12 B), тег = последние 16 B, дешифровка AES-256-GCM через BCryptOpenAlgorithmProvider(L"AES") + ChainingMode + BCryptDecrypt (sub_140010CBA; «No cookies could be decrypted.»).</li><li>Firefox: <code>cookies.sqlite</code> читается открыто («[Firefox] Reading cookies (plaintext)…»), профили перебираются FindFirstFileA/FindNextFileA.</li><li>Пути: <code>\Google\Chrome\User Data\…</code>, <code>\Microsoft\Edge\User Data\…</code>, <code>\Mozilla\Firefox\Profiles</code>.</li></ul>
+<h2>Кейоггер (keylog.rs)</h2>
+<ul><li>Поток StartAddress (sub_14000D893): SetWindowsHookExA(13 = WH_KEYBOARD_LL, fn, модуль, 0) + цикл GetMessageA/TranslateMessage/DispatchMessageA, флаг byte_14009EAF0, снятие — UnhookWindowsHookEx.</li><li>Хук fn (sub_14000D941): отслеживание активного окна (GetForegroundWindow + GetWindowTextA(128)), символы через ToUnicodeEx, спецклавиши в скобках («[ESC]» и т.п.); буфер 0x14006DAF0 с лимитом 65535 байт. Экзфильтрация — чтением буфера по команде (точный путь не изолирован до конца).</li></ul>
+<h2>Клиппер криптовалют (clipper.rs, sub_14000E933)</h2>
+<ul><li>Опрос буфера обмена каждые 200 мс (CF_UNICODETEXT, до 1024 символов).</li><li>Детект адресов: BTC (<code>bc1</code> 26–45, <code>1</code> ≥36, <code>3</code> ≤35), ETH (<code>0x</code> + 42 hex), XMR (<code>4</code>/<code>8</code> + 95), LTC (<code>ltc1</code> ≥43, <code>L</code>/<code>M</code> + 34), DOGE (<code>D</code> + 34), DASH (<code>X</code> + 34), BCH (<code>bitcoincash:</code> ≥54), ZEC (<code>t1</code>/<code>t3</code> + 35, <code>zs</code> ≥78).</li><li>Подмена адресами из глобальной таблицы unk_14009EB08 (слот 64 байта на монету, спинлок dword_14009ED18): EmptyClipboard → GlobalAlloc(GMEM_MOVEABLE) → SetClipboardData.</li><li>Каждая подмена логируется на C2: формат «&lt;ТИКЕР&gt;: &lt;старый&gt; -&gt; &lt;новый&gt;» через <code>/api/rat/&lt;id&gt;/clipper_log</code>.</li></ul>
+<h2>Скриншоты (screenshot.rs)</h2>
+<ul><li>BMP-захват (sub_14000D15F: BitBlt SRCCOPY, GetDIBits, 24 bpp) и JPEG через GDI+ (sub_14000D4ED, CLSID {557CF401-1A04-11D3-9A73-0000F81EF32E}, fallback BMP).</li><li>Поток стрима sub_14000D2F6: кадры каждые ~33 мс, POST на <code>/api/rat/&lt;id&gt;/stream</code> с bot ID и счётчиком кадров.</li></ul>
+<h2>SOCKS5-прокси (socks5.rs)</h2>
+<ul><li>Слушатель sub_14000E32E: WSAStartup(0x202), socket(AF_INET, SOCK_STREAM, IPPROTO_TCP), SO_REUSEADDR, bind на 0.0.0.0:порт из word_14009EAF8 (задаётся командой), listen(16), флаг byte_14009EAFA; на каждое соединение — CreateThread.</li><li>Обработчик sub_14000E4F2: рукопожатие SOCKS5 v5, команда CONNECT, ATRREP=1 (IPv4) и ATRREP=3 (домен — только через inet_addr, т.е. DNS-имена отклоняются), двусторонняя ретрансляция буферами 8 КБ, коды ответа 05 00 (успех) / 01 / 04 / 05 / 07 / 08.</li></ul>
+<h2>Рансомварь (ransomware.rs)</h2>
+<ul><li>Шифрование sub_14000CCD3 (вызов диспетчера 0x1400040b9): рекурсивный обход FindFirstFileA/FindNextFileA (пропуск «.», «..», списка unk_140085BD0); файлы &gt;14 байт без маркера шифруются XOR-потоком с 32-байтовым ключом (sub_14000D143: <code>buf[i] ^= key[i &amp; 0x1F]</code>), перезаписываются как: маркер <code>ENCRYPTED_RAT_1</code> (15 B) + <strong>ключ в открытом виде (32 B)</strong> + шифротекст; CreateFileA(GENERIC_READ|GENERIC_WRITE, OPEN_EXISTING), чтение ≤10 МБ, SetEndOfFile; счётчик обработанных.</li><li>Расшифровка sub_14000C88E (вызов 0x140005dc6): по маркеру в первых 15 байт — обратный XOR и перезапись. Ключ лежит в заголовке файла, т.е. дешифровка возможна без C2.</li></ul>
+<h2>IOC</h2>
+<ul><li>C2: <code>127.0.0.1:8443</code> (hardcoded), UA <code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36</code>.</li><li>Эндпоинты: <code>/api/rat/register?id=</code>, <code>/api/rat/&lt;id&gt;/commands</code>, <code>/api/rat/&lt;id&gt;/output</code>, <code>/api/rat/&lt;id&gt;/stream</code>, <code>/api/rat/&lt;id&gt;/clipper_log</code>.</li><li>Реестр: <code>HKCU\Software\RATConfig\persist_name</code>; Run-ключ <code>Software\Microsoft\Windows\CurrentVersion\Run</code>.</li><li>Маркер зашифрованных файлов: <code>ENCRYPTED_RAT_1</code> (15 байт) + 32-байтовый XOR-ключ в заголовке.</li><li>Командная строка: <code>vssadmin delete shadows /all /quiet</code>; PowerShell System.Speech TTS.</li><li>Putsхи: <code>Bitcoin\wallets\wallet.dat</code>, <code>Electrum\wallets</code>, Chrome/Edge <code>Local State</code> + <code>Network\Cookies</code>, Firefox <code>cookies.sqlite</code>, Telegram <code>tdata</code>, Discord LevelDB.</li></ul>
+<h2>Ограничения и непокрытое</h2>
+<ul><li>Диспетчер в режиме degraded lift: точное соответствие числовых типов задач TLV командам не декодировано (страницы lift-артефакта нелинейны); точки спавна потоков подтверждены xref'ами.</li><li>Детали извлечения Discord LevelDB / Telegram tdata — inline в диспетчере, не изолированы в отдельные функции.</li><li>Из импортов просмотрено 100 из ~211 (лимит инструмента); остальные не критичны — все ключевые API подтверждены callsite'ами.</li><li>Пятый поток (CreateThread 0x140008b02) и поведение <code>system_stop</code> (импорт ExitWindowsEx отсутствует) не атрибутированы; путь экзфильтрации keylog-буфера не до конца изолирован.</li></ul>
+<p>Если нужно, могу углубиться в любой из непокрытых пунктов (например, атрибутация потока 0x140008b02 или добор импортов).</p>
+    </div>
+  </div>
+</body>
+</html>
