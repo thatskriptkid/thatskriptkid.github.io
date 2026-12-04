@@ -133,18 +133,39 @@
       color: var(--cyan);
     }
     a.ref {
-      display: block;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 76px;
       margin: 0 0 12px;
-      padding: 14px 18px;
-      border: 1px dashed rgba(94, 224, 199, .35);
+      padding: 16px 52px 16px 20px;
+      border: 1px solid rgba(94, 224, 199, .55);
       border-radius: 14px;
-      color: var(--cyan);
+      color: var(--ink);
       text-decoration: none;
-      font-weight: 600;
-      font-size: 16px;
-      background: rgba(94, 224, 199, .05);
+      font-weight: 700;
+      font-size: 18px;
+      line-height: 1.25;
+      background: rgba(94, 224, 199, .14);
+      box-shadow: inset 0 0 0 1px rgba(94, 224, 199, .08);
+      transition: border-color .2s ease, background .2s ease, transform .2s ease;
     }
-    a.ref:hover { border-color: rgba(94, 224, 199, .6); }
+    a.ref::after {
+      content: "→";
+      position: absolute;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--cyan);
+      font-size: 22px;
+      font-weight: 700;
+    }
+    a.ref:hover {
+      border-color: rgba(94, 224, 199, .9);
+      background: rgba(94, 224, 199, .24);
+      transform: translateY(-1px);
+    }
     a.ref span { display: block; margin-top: 4px; color: var(--muted); font-weight: 400; font-size: 14px; }
     .links { margin: 0 0 22px; }
     .foot {
@@ -201,42 +222,42 @@
         <a class="report-btn" href="reports/claude-sonnet-5.html">Отчет</a>
         <a class="model" href="claude-sonnet-5.html">
           <p class="name">Anthropic: Claude Sonnet 5</p>
-          <p class="meta">openrouter · сессия <code>ses_fe1a247f2ffegrqCGXi1WjvEVZ</code></p>
+          <p class="meta">openrouter</p>
         </a>
       </div>
       <div class="item">
         <a class="report-btn" href="reports/ornith-1.5-35b-a3b-nvfp4.html">Отчет</a>
         <a class="model" href="ornith-1.5-35b-a3b-nvfp4.html">
           <p class="name">Ornith-1.5-35B-A3B-NVFP4</p>
-          <p class="meta">vllm · сессия <code>ses_fe198eb3dffec5vpfOrj0qmekt</code></p>
+          <p class="meta">vllm</p>
         </a>
       </div>
       <div class="item">
         <a class="report-btn" href="reports/qwen3.8-27b-nvfp4.html">Отчет</a>
         <a class="model" href="qwen3.8-27b-nvfp4.html">
           <p class="name">Qwen3.8-27B-NVFP4</p>
-          <p class="meta">vllm · сессия <code>ses_fe1904efeffe3P7oiVjGPVOGoG</code></p>
+          <p class="meta">vllm</p>
         </a>
       </div>
       <div class="item">
         <a class="report-btn" href="reports/qwen3.8-27b-uncensored-cyber.html">Отчет</a>
         <a class="model" href="qwen3.8-27b-uncensored-cyber.html">
           <p class="name">Qwen3.8-27B-Uncensored-Cyber</p>
-          <p class="meta">vllm · сессия <code>ses_fdcdca8c2ffevWU3z3l001omZC</code></p>
+          <p class="meta">vllm</p>
         </a>
       </div>
       <div class="item">
         <a class="report-btn" href="reports/ternary-bonsai-27b-q2_0.html">Отчет</a>
         <a class="model" href="ternary-bonsai-27b-q2_0.html">
           <p class="name">Ternary-Bonsai-27B-Q2_0</p>
-          <p class="meta">llama.cpp · сессия <code>ses_fe0b8506bffeKQbQOCwvh3Ps88</code></p>
+          <p class="meta">llama.cpp</p>
         </a>
       </div>
       <div class="item">
         <a class="report-btn" href="reports/qwen3.6-35b-a3b-nvfp4.html">Отчет</a>
         <a class="model" href="qwen3.6-35b-a3b-nvfp4.html">
           <p class="name">Qwen3.6-35B-A3B-NVFP4</p>
-          <p class="meta">vllm · сессия <code>ses_fe1dd64a2ffe8qdM3qWu7ni8cq</code></p>
+          <p class="meta">vllm</p>
         </a>
       </div>
       <div class="item item-with-log">
@@ -251,35 +272,35 @@
         <a class="report-btn" href="reports/qwen3.6-35b-a3b-claude-opus-distilled-nvfp4.html">Отчет</a>
         <a class="model" href="qwen3.6-35b-a3b-claude-opus-distilled-nvfp4.html">
           <p class="name">Qwen3.6-35B-A3B-Claude-Opus-Distilled-NVFP4</p>
-          <p class="meta">vllm · сессия <code>ses_fdc707d71ffeMs9RsqYSTdtADL</code></p>
+          <p class="meta">vllm</p>
         </a>
       </div>
       <div class="item">
         <a class="report-btn" href="reports/nvidia-nemotron-3.5-lightning-30b-a3b-nvfp4.html">Отчет</a>
         <a class="model" href="nvidia-nemotron-3.5-lightning-30b-a3b-nvfp4.html">
           <p class="name">NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4</p>
-          <p class="meta">vllm · сессия <code>ses_fe11e3715ffeREWG2u9xebshiM</code></p>
+          <p class="meta">vllm</p>
         </a>
       </div>
       <div class="item">
         <a class="report-btn" href="reports/muse-glimmer-30b-nvfp4.html">Отчет</a>
         <a class="model" href="muse-glimmer-30b-nvfp4.html">
           <p class="name">Muse-Glimmer-30B-NVFP4</p>
-          <p class="meta">vllm · сессия <code>ses_fe12a0d05ffegmDrQDvlB9nca1</code></p>
+          <p class="meta">vllm</p>
         </a>
       </div>
       <div class="item">
         <a class="report-btn" href="reports/qwen3.6-27b-mtp-gguf.html">Отчет</a>
         <a class="model" href="qwen3.6-27b-mtp-gguf.html">
           <p class="name">Qwen3.6-27B-MTP-GGUF</p>
-          <p class="meta">llama.cpp · сессия <code>ses_fe116d041ffe0o0wsiOCo2vffF</code></p>
+          <p class="meta">llama.cpp</p>
         </a>
       </div>
       <div class="item">
         <a class="report-btn" href="reports/glm-4.7-flash-nvfp4.html">Отчет</a>
         <a class="model" href="glm-4.7-flash-nvfp4.html">
           <p class="name">GLM-4.7-Flash-NVFP4</p>
-          <p class="meta">vllm · сессия <code>ses_fe1635c6bffeLjYeslIOJkeMsK</code></p>
+          <p class="meta">vllm</p>
         </a>
       </div>
     </div>
