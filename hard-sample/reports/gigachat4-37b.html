@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отчет · GigaChat4-37B</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071018;
+      --ink: #f3f6fb;
+      --muted: #9aabc0;
+      --line: rgba(160, 196, 232, .16);
+      --cyan: #5ee0c7;
+      --num: #7ec8ff;
+      --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      --mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 8% -10%, rgba(94, 224, 199, .14), transparent 55%),
+        radial-gradient(720px 380px at 100% 0%, rgba(126, 200, 255, .12), transparent 50%),
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        repeating-linear-gradient(90deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        linear-gradient(180deg, #0a1624, var(--bg));
+    }
+    .stage {
+      width: min(900px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+    .back {
+      display: inline-block;
+      margin: 0 0 18px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .back:hover { text-decoration: underline; }
+    .kicker {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .meta {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta code {
+      font-family: var(--mono);
+      font-size: .92em;
+      color: var(--cyan);
+    }
+    .report {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 30px;
+      background: linear-gradient(180deg, rgba(18, 34, 52, .82), rgba(10, 20, 32, .78));
+      overflow-x: auto;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report h1, .report h2, .report h3, .report h4 {
+      color: var(--ink);
+      letter-spacing: -.01em;
+      margin: 1.4em 0 .55em;
+      line-height: 1.25;
+    }
+    .report h1 { font-size: 1.55em; margin-top: 0; }
+    .report h2 { font-size: 1.28em; color: var(--num); }
+    .report h3 { font-size: 1.12em; }
+    .report p { margin: 0 0 1em; }
+    .report ul, .report ol { margin: 0 0 1em; padding-left: 1.35em; }
+    .report li { margin: 0.25em 0; }
+    .report code {
+      font-family: var(--mono);
+      font-size: .9em;
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report pre {
+      margin: 0 0 1.1em;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(7, 16, 24, .72);
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #d5e6f5;
+    }
+    .report pre code { color: inherit; }
+    .report table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 1.2em;
+      font-size: 15px;
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .report th, .report td {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report th {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.03);
+    }
+    .report strong { color: #fff; font-weight: 600; }
+    .foot {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/hard-sample-chrome.css">
+</head>
+<body>
+  <header class="osa-chrome" aria-label="Order Of Six Angles">
+    <div class="osa-chrome__inner">
+      <a class="osa-chrome__brand" href="/" aria-label="Order Of Six Angles">
+        <img class="osa-chrome__mark" src="/assets/images/orderofsixangles_art/ada.png" alt="Order Of Six Angles logo">
+        <span class="osa-chrome__copy">
+          <span class="osa-chrome__eyebrow">security research</span>
+          <span class="osa-chrome__title">Order Of Six Angles</span>
+        </span>
+      </a>
+      <nav class="osa-chrome__nav" aria-label="Primary navigation">
+        <a class="osa-chrome__link" href="/">Home</a>
+        <a class="osa-chrome__link" href="/samples/">Samples</a>
+        <a class="osa-chrome__link is-active" href="/hard-sample/">Local LLM Testing</a>
+        <a class="osa-chrome__link" href="/art/">Art</a>
+        <a class="osa-chrome__link" href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+    <div class="stage">
+    <a class="back" href="../index.html">← Все модели</a>
+    <p class="kicker">Финальный ответ модели</p>
+    <h1>GigaChat4-37B</h1>
+    <div class="report">
+<h2>Общая информация о файле</h2>
+<ul><li>Формат: PE for AMD64, image base <code>0x140000000</code>, 8 сегментов (<code>.text</code> CODE exec @ <code>0x140001000</code>–<code>0x14006c000</code>; <code>.rdata</code> DATA; <code>.idata</code> XTRN; далее <code>.data</code>, <code>.buildid</code>, <code>.pdata</code>, <code>.tls</code>).</li><li>entry: <code>start</code> @ <code>0x140045a50</code> (ordinal 5368994384), режим <code>runtime_skip</code> / <code>compiler_runtime</code> (CRT entry), тело не декомпилируется.</li><li>TLS-колбэки (запускаются до entry, выглядят как CRT/рантайм, не декомпилируются): <code>TlsCallback_0</code> @ <code>0x140024610</code> (Rust std <code>thread_local</code> tls callback, size 626), <code>TlsCallback_1</code> @ <code>0x140045ae0</code> (118), <code>TlsCallback_2</code> @ <code>0x140045b70</code> (22).</li><li>1278 функций, 806 строк; экспорты — только 4 (TlsCallback_0/1/2 и <code>start</code>); обычных экспортов нет.</li><li>Импорты (видимая часть таблицы): ADVAPI32 (16: CloseServiceHandle, ControlService, EnumServicesStatusExA, GetUserNameA, OpenSCManagerA, OpenServiceA, RegCloseKey/CreateKeyEx/DeleteKey/DeleteValue/EnumKeyEx/EnumValue/OpenKeyEx/QueryValueEx/SetValueEx, StartServiceA), CRYPT32 (CryptUnprotectData), AVICAP32 (capCreateCaptureWindowA), GDI32 (BitBlt, CreateCompatibleBitmap), плюс KERNEL32 (99), USER32 (26), WS2_32 (13), WINMM (8), WINHTTP (8), bcrypt (6), api-ms-win-crt-runtime/stdio (6), ole32 (4), gdiplus (4).</li></ul>
+<h2>Порядок выполнения (одним предложением)</h2>
+<p>TLS-колбэки (TlsCallback_0 → TlsCallback_1 → TlsCallback_2) выполняются до PE entry; entry <code>start</code> — CRT/runtime_skip thunk; далее управление уходит в <code>sub_140002644</code> (тривиальный 11-байтовый thunk) → <code>sub_140001000</code> (беантовый цикл), который вызывает <code>sub_140003CA0</code> на каждом скачанном чанке.</p>
+<h2>Сетевое поведение (C2-beacon, WinHTTP)</h2>
+<ul><li><code>sub_140001000</code> @ <code>0x140001000</code> (full decompile, 355 строк): логирует «Initializing HTTP transport...» (<code>0x14007db29</code>), «HTTP transport initialized.» (<code>0x14007db47</code>), «Entering beacon loop...» (<code>0x14007db62</code>), «Registered. Entering main loop.» (<code>0x140080dfb</code>).</li><li>Цикл: <code>while (!sub_1400128AB())</code> → Sleep(5000 &lt;&lt; shift, cap 60000) → <code>WinHttpOpenRequest(hConnect, pwszVerb, pwszObjectName, ..., 0x100u)</code> (флаг <code>WINHTTP_FLAG_BYPASS_PROXY_CACHE</code>, подтверждён resolve_constants) → <code>WinHttpSendRequest</code> → <code>WinHttpReceiveResponse</code> → цикл <code>WinHttpReadData</code> в <code>v15+i</code> до <code>v16</code>; при ошибках логирует «HttpSendRequest FAILED (GetLastError=» (<code>0x140080ce4</code>), «HttpOpen FAILED (error=» (<code>0x140080db6</code>), «WinHttpReceiveResponse FAILED» (<code>0x140080c9b</code>), «WinHttpReceiveResponse» (<code>0x14008ee92</code>).</li><li>После чтения данные разбираются блоками по 8 байт: если dword по <code>v15+v31 == 70</code> (0x46), далее читается размер <code>v52</code> и вызывается <code>sub_140003CA0(v35, v15+v32, v33, v94)</code> — то есть скачанный чанк обрабатывается основной функцией. При <code>i &gt;= 8</code> идёт разбор; при <code>v61 &amp; 1</code> — <code>ExitProcess(0)</code>.</li><li>Повторные циклы с задержкой (при ошибке — Sleep 5000–120000 с повторными попытками). Прямых URL/хостов в строках не найдено.</li></ul>
+<h2>Кража кук (cookie stealer)</h2>
+<ul><li><code>sub_14000F9D1</code> @ <code>0x14000f9d1</code> (size 3515, full decompile, 508 строк), вызывается из <code>sub_140003CA0</code> по адресу <code>0x140003d4c</code> (подтверждено callers/callees).</li><li>Строки функции: «chrome.exe» (<code>0x140080116</code>), «msedge.exe» (<code>0x1400801f8</code>), «firefox.exe» (<code>0x14008028f</code>), «[Chrome] Not running.\n[Chrome] Decrypting cookies...» (<code>0x140080120</code>), «[Edge] Not running...\n[Edge] Decrypting cookies...» (<code>0x140080202</code>), «[Firefox] Not running.\n[Firefox] Reading cookies (plaintext)...» (<code>0x14008029a</code>), «Cannot decrypt master key.\n», «No Firefox cookies extracted.\n».</li><li>Псевдокод: <code>FindFirstFileA</code>/<code>FindNextFileA</code> по каталогам профилей (конкатенация путей с подстроками «User Data\Default\Network\Cookies», «\cookies.sqlite», «Profiles»), отбор файлов по имени (содержат «cookie»/«efox»/«some»/«chrome»), затем дешифровка через <code>CryptUnprotectData</code> (импорт из CRYPT32); ошибки «Cannot decrypt master key.» / «No cookies could be decrypted.» (последняя — в строках поиска по «cookie»).</li><li>Целевые имена процессов: <code>discord.exe</code> и <code>telegram.exe</code> (строки в <code>sub_140003CA0</code>).</li></ul>
+<h2>Persistence / реестр</h2>
+<ul><li>Строка «Software\Microsoft\Windows\CurrentVersion\Run» (<code>0x14007fd88</code>) и строка объединённых хивов «HKCR…HKCU…HKLM» (<code>0x1400806a8</code>) находятся в <code>sub_140003CA0</code>.</li><li>capability_map <code>sub_140003CA0</code>: RegCreateKeyExA (1), RegDeleteKeyA (2), RegDeleteValueA (4), RegOpenKeyExA (9), RegQueryValueExA (4), RegSetValueExA (4) — registry_value_write: 2; плюс ADVAPI32 сервисные импорты (OpenSCManagerA/OpenServiceA/StartServiceA/ControlService/CloseServiceHandle/EnumServicesStatusExA) — наблюдение, код сервисной логики в oversized-функции.</li></ul>
+<h2>Process / injection / сбор информации (в <code>sub_140003CA0</code>, 35822 байт, degraded_lift_oversized)</h2>
+<ul><li>В рекомендованном регионе (artifact <code>art_d4ddc4192033395e9224</code>, offset 264194–288250, строки 7332–7937): <code>GetModuleFileNameA</code> → построение пути → <code>CreateFileA</code> (GENERIC_READ, share 1) → <code>ReadFile</code> в цикле → при неудаче <code>TerminateProcess</code>; в ветке успеха — <code>CreateProcessA</code> + <code>ResumeThread</code> (подозрительно на полую загрузку/внедрение образа), <code>CloseHandle</code>. Это единственная точка вызова <code>CreateProcessA</code> (5 вызовов) и <code>OpenProcess</code> (2) в функции.</li><li>Строки сбора: «=== System Info ===\n», «x64x86ARMARM64Unknown», «PROTO  LOCAL ADDRESS          REMOTE ADDRESS         STATE       PID» (сетевые соединения), «Message», «Webcam» + callee <code>capCreateCaptureWindowA</code> (AVICAP32), «discord.exe», «telegram.exe», «registry».</li><li>Ошибки рантайма: «fatal runtime error: I/O error: operation failed to complete synchronously, aborting / advancing io slices beyond their length», «fatal runtime error: out of TLS indexes, aborting», «Mingw-w64 runtime failure:», «Error: COFF too small», «Error: PE too small», «Error: invalid bitmap».</li></ul>
+<h2>Импорты/строки — ключевые адреса (IOCs)</h2>
+<ul><li>Функции: beacon <code>sub_140001000</code> @ <code>0x140001000</code>; main <code>sub_140003CA0</code> @ <code>0x140003ca0</code> (end <code>0x14000c88e</code>); cookie stealer <code>sub_14000F9D1</code> @ <code>0x14000f9d1</code> (end <code>0x14001078c</code>); цепочка вызова <code>sub_140002644</code>(0x140002648)→<code>sub_140001000</code>; <code>sub_140001000</code>→<code>sub_140003CA0</code> на 0x1400015d7; <code>sub_140003CA0</code>→<code>sub_14000F9D1</code> на 0x140003d4c.</li><li>Строки (адрес в .rdata): Run-ключ 0x14007fd88; хивы 0x1400806a8; «[Firefox]…» 0x14008029a, «[Chrome]…» 0x140080120, «[Edge]…» 0x140080202, «Telegram is not running.» 0x140080331, «Discord is not running…» 0x14007ffee; HTTP-логи 0x14007db29/0x14007db47/0x14007db62/0x140080dfb; ошибки HTTP 0x140080ce4/0x140080db6/0x140080c9b/0x14008ee92; «firefox.exe» 0x14008028f, «chrome.exe» 0x140080116, «msedge.exe» 0x1400801f8; пути кук (подстроки в строках поиска): «oogle\Chrome\User Data\Default\Network\Cookies», «icrosoft\Edge\User Data\Default\Network\Cookies», «ozilla\Firefox\Profiles», «\cookies.sqlite», «efox_cookie_», «some_cookie_», « Firefox cookies.», «No cookies could be decrypted.».</li><li>Наблюдение: в доступном окне строк нет URL/хостов; аргументы API (например, <code>0x100u</code> = <code>WINHTTP_FLAG_BYPASS_PROXY_CACHE</code> в <code>WinHttpOpenRequest</code>) подтверждены resolve_constants, не источником-истиной.</li></ul>
+<h2>Примечания</h2>
+<ul><li><code>start</code> классифицирован как <code>compiler_runtime</code> (pe_entry_crt), тело пропущено; TLS-колбэки не декомпилировались (только инвентарь).</li><li>Основные тела lift&#x27;а: <code>sub_140003CA0</code> — <code>degraded_lift_oversized</code> (8071 строк), полный доступный анализ через capability_map/instruction_profile/relationships/recommended_region; <code>sub_140001000</code> и <code>sub_14000F9D1</code> — полный (full) декомпил.</li><li>Экспорты без обычных функций; таблица импорта в сессии ограничена 20 строками (ADVAPI32/AVICAP32/CRYPT32/GDI32), остальные модули видны только по inventory-списку.</li></ul>
+<p>Выводы по наблюдаемому поведению: это Rust (mingw) 64-битный PE с CRT-entry и тремя TLS-колбэками; выполняет периодический (5–60 с) HTTPS-beacon через WinHTTP с чтением и обработкой чанков от C2, крадёт и дешифрует куки Chrome/Edge/Firefox (через CryptUnprotectData), пишет persistence в Run-ключ и реестровые хивы, перечисляет процессы/сетевые соединения/систему/вебкамеру, создаёт процессы через цепочку CreateFileA→ReadFile→CreateProcessA+ResumeThread, импортирует криптографию и сервисные API. Конкретные URL/хосты и аргументы командной строки в исследованном окне не обнаружены.</p>
+    </div>
+  </div>
+</body>
+</html>
