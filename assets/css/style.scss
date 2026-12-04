@@ -1432,8 +1432,14 @@ summary {
     gap: 14px;
   }
 
+  .brand {
+    min-width: 0;
+    max-width: 100%;
+  }
+
   .site-nav {
     justify-content: flex-start;
+    width: 100%;
   }
 
   .hero {
@@ -1458,8 +1464,13 @@ summary {
   }
 
   .samples-hero,
-  .collection-detail__grid {
+  .collection-detail__grid,
+  .collection-detail__hero {
     grid-template-columns: 1fr;
+  }
+
+  .collection-detail__index {
+    font-size: clamp(3.2rem, 16vw, 6rem);
   }
 
   .samples-hero {
@@ -1731,5 +1742,66 @@ summary {
   .about-list > div {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+}
+
+.post__body,
+.response-page__body,
+.content-shell {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.post__body pre,
+.response-page__body pre,
+.content-shell pre,
+.prompt-block {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.post__body code,
+.response-page__body code,
+.content-shell code {
+  margin-left: 0;
+  margin-right: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 420px) {
+  .container {
+    width: calc(100% - 20px);
+  }
+
+  .brand__mark {
+    width: 42px;
+    height: 42px;
+    flex-basis: 42px;
+  }
+
+  .brand__title {
+    font-size: 0.9rem;
+  }
+
+  .site-nav__link {
+    min-height: 36px;
+    padding: 7px 8px;
+    font-size: 0.76rem;
+  }
+
+  .feed-switch {
+    display: flex;
+    width: 100%;
+  }
+
+  .feed-switch__btn {
+    flex: 1 1 auto;
+  }
+
+  .samples-hero h1,
+  .collection-detail__hero h1,
+  .post__header h1,
+  .response-page__header h1 {
+    overflow-wrap: anywhere;
   }
 }
