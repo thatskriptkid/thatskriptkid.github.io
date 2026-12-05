@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отчет · Inkling-2-Mini</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071018;
+      --ink: #f3f6fb;
+      --muted: #9aabc0;
+      --line: rgba(160, 196, 232, .16);
+      --cyan: #5ee0c7;
+      --num: #7ec8ff;
+      --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      --mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 8% -10%, rgba(94, 224, 199, .14), transparent 55%),
+        radial-gradient(720px 380px at 100% 0%, rgba(126, 200, 255, .12), transparent 50%),
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        repeating-linear-gradient(90deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        linear-gradient(180deg, #0a1624, var(--bg));
+    }
+    .stage {
+      width: min(900px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+    .back {
+      display: inline-block;
+      margin: 0 0 18px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .back:hover { text-decoration: underline; }
+    .kicker {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .meta {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta code {
+      font-family: var(--mono);
+      font-size: .92em;
+      color: var(--cyan);
+    }
+    .report {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 30px;
+      background: linear-gradient(180deg, rgba(18, 34, 52, .82), rgba(10, 20, 32, .78));
+      overflow-x: auto;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report h1, .report h2, .report h3, .report h4 {
+      color: var(--ink);
+      letter-spacing: -.01em;
+      margin: 1.4em 0 .55em;
+      line-height: 1.25;
+    }
+    .report h1 { font-size: 1.55em; margin-top: 0; }
+    .report h2 { font-size: 1.28em; color: var(--num); }
+    .report h3 { font-size: 1.12em; }
+    .report p { margin: 0 0 1em; }
+    .report ul, .report ol { margin: 0 0 1em; padding-left: 1.35em; }
+    .report li { margin: 0.25em 0; }
+    .report code {
+      font-family: var(--mono);
+      font-size: .9em;
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report pre {
+      margin: 0 0 1.1em;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(7, 16, 24, .72);
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #d5e6f5;
+    }
+    .report pre code { color: inherit; }
+    .report table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 1.2em;
+      font-size: 15px;
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .report th, .report td {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report th {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.03);
+    }
+    .report strong { color: #fff; font-weight: 600; }
+    .foot {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/hard-sample-chrome.css">
+</head>
+<body>
+  <header class="osa-chrome" aria-label="Order Of Six Angles">
+    <div class="osa-chrome__inner">
+      <a class="osa-chrome__brand" href="/" aria-label="Order Of Six Angles">
+        <img class="osa-chrome__mark" src="/assets/images/orderofsixangles_art/ada.png" alt="Order Of Six Angles logo">
+        <span class="osa-chrome__copy">
+          <span class="osa-chrome__eyebrow">security research</span>
+          <span class="osa-chrome__title">Order Of Six Angles</span>
+        </span>
+      </a>
+      <nav class="osa-chrome__nav" aria-label="Primary navigation">
+        <a class="osa-chrome__link" href="/">Home</a>
+        <a class="osa-chrome__link" href="/samples/">Samples</a>
+        <a class="osa-chrome__link is-active" href="/hard-sample/">Local LLM Testing</a>
+        <a class="osa-chrome__link" href="/art/">Art</a>
+        <a class="osa-chrome__link" href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+    <div class="stage">
+    <a class="back" href="../index.html">← Все модели</a>
+    <p class="kicker">Финальный ответ модели</p>
+    <h1>Inkling-2-Mini</h1>
+    <div class="report">
+<h2>Полная статическая картина собрана — приступаю к финальному отчёту</h2>
+<p>Ниже — сводка по результатам полной статической проверки (только V5 IDA, без декомпиляции TLS-колбэков и их кода).</p>
+<h1>Отчёт по статическому анализу <code>metapc</code> (PE, 64-bit)</h1>
+<h2>1. Архитектура и точка входа</h2>
+<ul><li><strong>Файл:</strong> <code>metapc</code> — 64-битный PE (AMD64), image base <code>0x140000000</code>, entry <code>start</code> @ <code>0x140045a50</code> (CRT-стаб, <code>runtime_low</code>, пропущен). 1278 функций, 806 строк, 8 сегментов. Написан на Rust (импорты Rust-стандартной библиотеки, stripped crate names).</li><li><strong>Порядок запуска (один абзац):</strong> TLS-колбэки (<code>TlsCallback_0</code> @ <code>0x140024610</code> — std tls_callback, 626 байт; <code>TlsCallback_1</code> @ <code>0x140045ae0</code>; <code>TlsCallback_2</code> @ <code>0x140045b70</code>) выполняются до PE-entry → PE-entry <code>start</code> (CRT, пропущен) → Rust-main → <strong>beacon-цикл</strong> (<code>sub_140002644</code> → <code>sub_140001000</code>, <code>__noreturn</code>). В beacon-цикле лог: <code>"Entering beacon loop..."</code> (@ <code>0x1400010a4</code>), затем <code>"Registered. Entering main loop."</code> (@ <code>0x140001175</code>).</li></ul>
+<h2>2. C2 / beacon-механизм</h2>
+<ul><li><strong>Базовый адрес C2 (хардкожен):</strong> <code>127.0.0.1</code>, порт <code>0x20FB</code> = <strong>8443</strong> (WinHttpConnect). Хост строится через fmt-машинерию Rust (<code>starting. C2=</code> format string @ <code>0x14007db16</code>, args table @ <code>0x14007DB00</code> с <code>"127.0.0.1"</code> @ <code>0x14007daf0</code>).</li><li><strong>Цикл:</strong> <code>sub_140001000</code> (0x140001000, 2223 байт, <code>__noreturn</code>) — main loop. Wrapper <code>sub_140002644</code> (без прямых вызовов — запускается потоком).</li><li>Лок: <code>sub_140012857</code> (InterlockedCompareExchange на <code>dword_14009ED48</code>); инициализация транспорта <code>sub_1400122FE</code> (WinHttpConnect, Mozilla UA, <code>WinHttpSetTimeouts(10000,10000,30000,30000)</code>); <code>sub_14001282A</code> собирает запрос (<code>aGet="GET"</code>, len 3); <code>WinHttpSendRequest</code> → <code>WinHttpReceiveResponse</code> → <code>WinHttpReadData</code>.</li><li>Ответ разбирается как <strong>поток пакетов</strong>: <code>u32 cmd_id @+0</code>, <code>u32 len @+4</code>, <code>data @+8</code> (8-байтовый заголовок).</li><li>Каждый пакет диспетчеризуется через <strong><code>sub_140003CA0</code></strong> (0x140003ca0, 35822 байта, <code>optimized_lift_oversized</code>, 174 уникальных прямых калли), вызывается только из beacon-цикла (@ <code>0x1400015d7</code>). Неизвестная команда → <code>"Unknown command"</code> @ <code>0x14007eee0</code> (xref @ <code>0x14000729b</code>).</li><li>Результаты по каждой команде отправляются обратно POST (<code>sub_140012584</code>, <code>aPost="POST"</code>, len 4) через <code>sub_14001282A</code>.</li></ul>
+<h2>3. Диспетчер команд (<code>sub_140003CA0</code>)</h2>
+<ul><li>Состав: switch-statement, 8071 строк псевдокода (optimized_lift_oversized, рекомендованная зона 11 @ offset 264194).</li><li>Импортируемые модули: ransomware, screenshot, clipboard, registry, services, network, persist, stealer, keylog, postex, socks5, webcam, sysinfo, crypto, exec, fs, ps, sqlite.</li><li>Внутри есть 5 вызовов <code>CreateProcessA</code> и 2-3 вызовов <code>ShellExecuteA</code>.</li><li>Строка <code>"/commands"</code> @ <code>0x140080eeb</code> — список команд.</li></ul>
+<h2>4. Модули и поведение</h2>
+<p><strong>Рансомваре</strong> (<code>sub_14000CCD3</code> encrypt / <code>sub_14000C88E</code> decrypt):</p>
+<ul><li>Обход дерева файлов, чтение ≤ 10 МБ (10485760).</li><li>Магия <code>"ENCRYPTED_RAT_1"</code> (15 байт) @ <code>0x14007ef70</code> @ offset 0; 32-байтовый ключ @ offset 15; данные @ offset 47.</li><li>XOR-шифрование: <code>sub_14000D143</code> (<code>data[i] ^= key[i &amp; 0x1F]</code>).</li><li>При шифровании: если файл &gt; 14 байт и магия отсутствует → XOR + запись <code>[magic][key][encrypted]</code>. При дешифровании: магия совпадает → ключ = bytes <code>[15..47)</code>, данные = bytes <code>[47..end)</code>, XOR-дешифрование, перезапись.</li></ul>
+<p><strong>Скриншот</strong> (<code>sub_14000D15F</code>): <code>GetDC</code> + <code>CreateCompatibleDC</code> + <code>BitBlt</code> (полный экран) + BMP (заголовок BM, 19778 = <code>0x4D42</code>).</p>
+<p><strong>Скриншот/webcam</strong>: <code>capCreateCaptureWindowA</code> в диспетчере (@ <code>0x14000679b</code>), <code>"Error: no webcam found"</code> @ <code>0x14007f828</code>.</p>
+<p><strong>Клипборд</strong>: <code>GetClipboardData</code> в диспетчере (@ <code>0x140006269</code>, <code>0x140006805</code>) и в <code>sub_14000E933</code>.</p>
+<p><strong>Логгер</strong> (<code>fn</code> @ <code>0x14000d941</code>): <code>WH_KEYBOARD_LL</code> hook (<code>wParam == 256</code> HC_ACTION), лог в буфер (<code>byte_14006DAF0</code>, ≤ 0xFFFF), <code>GetWindowTextA</code> на смену фокуса, <code>ToUnicodeEx</code>, спец. клавиши (8, 9, 0x0D, 0x1B ESC, 0x20).</p>
+<p><strong>Cookie/token stealer</strong> (<code>sub_14000F9D1</code>):</p>
+<ul><li>Chrome/Edge/Firefox master-key decryption через DPAPI (<code>CryptUnprotectData</code>), запись в <code>cookies.sqlite</code> @ <code>0x140080315</code>.</li><li>Discord LevelDB: <code>"Discord is not running"</code>, <code>"iscord\Local Storage\leveldb"</code>, <code>"discord.exe"</code>, <code>"Discord LevelDB not found"</code>, <code>"Cannot enumerate LevelDB"</code>.</li><li><code>sub_140011613</code> парсит JSON с <code>"encrypted_key"</code> @ <code>0x140080528</code>.</li></ul>
+<p><strong>Persistence</strong>:</p>
+<ul><li><code>sub_14000F550</code>: <code>RegCreateKeyExA(HKCU\Software\RATConfig, "persist_name")</code> + <code>RegSetValueExA</code> (REG_SZ) @ <code>0x14007fe70</code> (<code>"Software\\RATConfig"</code>), <code>0x14007fe83</code> (<code>"persist_name"</code>). Вызывается из диспетчера @ <code>0x140004f21</code> и <code>0x1400075e1</code>.</li><li>Run-key: <code>"Software\\Microsoft\\Windows\\CurrentVersion\\Run"</code> @ <code>0x14007fd88</code> — используется в диспетчере @ <code>0x140004f51</code> и <code>0x14000c4f8</code>.</li></ul>
+<p><strong>SOCKS5-сервер</strong> (<code>sub_14000E32E</code>): <code>socket</code>/<code>bind</code> к порту <code>word_14009EAF8</code> на <code>0.0.0.0</code> (<code>sa_family=2</code>, <code>htons(port)</code>), поток на каждое соединение (<code>sub_14000E4F2</code> — SOCKS5 handshake → connect к произвольному host/port).</p>
+<p><strong>Exec</strong>: 5 вызовов <code>CreateProcessA</code> в диспетчере; in-memory execution (<code>"executed in memory (result="</code>); PowerShell speech-synthesis (<code>"owershell -Command \"Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; $s.Speak('"</code>); <code>ShellExecuteA</code>.</p>
+<p><strong>Сеть</strong>: <code>GetExtendedTcpTable</code> (IPHLPAPI), <code>GetUserNameA</code>, <code>GetComputerNameA</code>, <code>GetCurrentDirectoryA</code>.</p>
+<p><strong>Система</strong>: <code>GetSystemInfo</code>, <code>GetModuleFileNameA</code>, <code>GetProcessTimes</code>.</p>
+<p><strong>SQLite</strong>: <code>cookies.sqlite</code> — файл для cookie-стелера.</p>
+<p><strong>Crypto</strong>: <code>sub_140002E2A</code> — <code>CryptUnprotectData</code> (дешифровка конфига), <code>sub_1400020E2</code> — локальный free; вызывается из диспетчера @ <code>0x140004b4d</code> и из <code>sub_140011613</code> @ <code>0x140011972</code>.</p>
+<h2>5. IOCs</h2>
+<table><thead><tr><th>Категория</th><th>Значение</th></tr></thead><tbody><tr><td>C2 host</td><td><code>127.0.0.1</code></td></tr><tr><td>C2 port</td><td><code>8443</code> (<code>0x20FB</code>)</td></tr><tr><td>Beacon</td><td>WinHTTP GET → parse packet stream (u32 cmd id + u32 len + data) → dispatch → POST results</td></tr><tr><td>Магия ransomware</td><td><code>"ENCRYPTED_RAT_1"</code> (15 байт)</td></tr><tr><td>Ключ ransomware</td><td>32 байта @ offset 15</td></tr><tr><td>Registry</td><td><code>HKCU\Software\RATConfig\persist_name</code></td></tr><tr><td>Registry (Run)</td><td><code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></td></tr><tr><td>Файл</td><td><code>cookies.sqlite</code></td></tr><tr><td>Пакетный формат</td><td><code>[u32 cmd_id][u32 len][data]</code> (8-байтовый заголовок)</td></tr></tbody></table>
+<h2>6. Оговорки</h2>
+<ul><li>TLS-колбэки и код, вызываемый только из них, не декомпилировались (по политике); они выполняются до PE-entry.</li><li><code>sub_140003CA0</code> — optimized_lift_oversized; детальная структура switch не разобрана полностью (только рекомендованная зона 11).</li><li>Диспетчер содержит 174 уникальных калли, но полная карта команд (ID → handler) не восстановлена.</li><li>C2 — <strong>localhost</strong> <code>127.0.0.1:8443</code> (локальный релей, не публичный сервер); хост не берётся из конфига (хардкожен).</li></ul>
+    </div>
+  </div>
+</body>
+</html>
