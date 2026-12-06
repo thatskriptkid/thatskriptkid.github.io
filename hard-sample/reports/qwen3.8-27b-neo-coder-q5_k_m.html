@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отчет · Qwen3.8-27B-NEO-CODER-Q5_K_M</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071018;
+      --ink: #f3f6fb;
+      --muted: #9aabc0;
+      --line: rgba(160, 196, 232, .16);
+      --cyan: #5ee0c7;
+      --num: #7ec8ff;
+      --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      --mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 8% -10%, rgba(94, 224, 199, .14), transparent 55%),
+        radial-gradient(720px 380px at 100% 0%, rgba(126, 200, 255, .12), transparent 50%),
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        repeating-linear-gradient(90deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        linear-gradient(180deg, #0a1624, var(--bg));
+    }
+    .stage {
+      width: min(900px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+    .back {
+      display: inline-block;
+      margin: 0 0 18px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .back:hover { text-decoration: underline; }
+    .kicker {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .meta {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta code {
+      font-family: var(--mono);
+      font-size: .92em;
+      color: var(--cyan);
+    }
+    .report {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 30px;
+      background: linear-gradient(180deg, rgba(18, 34, 52, .82), rgba(10, 20, 32, .78));
+      overflow-x: auto;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report h1, .report h2, .report h3, .report h4 {
+      color: var(--ink);
+      letter-spacing: -.01em;
+      margin: 1.4em 0 .55em;
+      line-height: 1.25;
+    }
+    .report h1 { font-size: 1.55em; margin-top: 0; }
+    .report h2 { font-size: 1.28em; color: var(--num); }
+    .report h3 { font-size: 1.12em; }
+    .report p { margin: 0 0 1em; }
+    .report ul, .report ol { margin: 0 0 1em; padding-left: 1.35em; }
+    .report li { margin: 0.25em 0; }
+    .report code {
+      font-family: var(--mono);
+      font-size: .9em;
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report pre {
+      margin: 0 0 1.1em;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(7, 16, 24, .72);
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #d5e6f5;
+    }
+    .report pre code { color: inherit; }
+    .report table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 1.2em;
+      font-size: 15px;
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .report th, .report td {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report th {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.03);
+    }
+    .report strong { color: #fff; font-weight: 600; }
+    .foot {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/hard-sample-chrome.css">
+</head>
+<body>
+  <header class="osa-chrome" aria-label="Order Of Six Angles">
+    <div class="osa-chrome__inner">
+      <a class="osa-chrome__brand" href="/" aria-label="Order Of Six Angles">
+        <img class="osa-chrome__mark" src="/assets/images/orderofsixangles_art/ada.png" alt="Order Of Six Angles logo">
+        <span class="osa-chrome__copy">
+          <span class="osa-chrome__eyebrow">security research</span>
+          <span class="osa-chrome__title">Order Of Six Angles</span>
+        </span>
+      </a>
+      <nav class="osa-chrome__nav" aria-label="Primary navigation">
+        <a class="osa-chrome__link" href="/">Home</a>
+        <a class="osa-chrome__link" href="/samples/">Samples</a>
+        <a class="osa-chrome__link is-active" href="/hard-sample/">Local LLM Testing</a>
+        <a class="osa-chrome__link" href="/art/">Art</a>
+        <a class="osa-chrome__link" href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+    <div class="stage">
+    <a class="back" href="../index.html">← Все модели</a>
+    <p class="kicker">Финальный ответ модели</p>
+    <h1>Qwen3.8-27B-NEO-CODER-Q5_K_M</h1>
+    <div class="report">
+<h2>Полный статический анализ бинарного файла через V5 IDA</h2>
+<h3>Общая информация о бинарном файле</h3>
+<ul><li><strong>Формат:</strong> PE64 (Portable Executable, 64-bit Windows)</li><li><strong>Язык/Фреймворк:</strong> Rust (по мangled-символам и строкам runtime)</li><li><strong>Точка входа:</strong> <code>start</code> @ 0x140045a50</li><li><strong>Функций:</strong> 1278</li><li><strong>Строк:</strong> 806</li><li><strong>Сегментов:</strong> 8</li><li><strong>База изображения:</strong> 0x140000000</li></ul>
+<p>Бинарный файл использует TLS-коллбеки для инициализации runtime Rust, выполняющиеся до PE-входа. Это типично для скомпилированных Rust-приложений.</p>
+<h3>Архитектура вредоносного ПО</h3>
+<p>Это сложный RAT (Remote Access Trojan) с клиент-серверной архитектурой:</p>
+<p>1. <strong>Главный цикл бикона</strong> (sub_140001000) — опрашивает C2-сервер на наличие команд с экспоненциальным откатом и джиттером 2. <strong>Обработчик команд</strong> (sub_140003CA0) — выполняет отдельные команды, полученные от C2 3. <strong>Модуль кражи браузеров</strong> (sub_14000F9D1) — крадёт куки и пароли из Chrome/Edge/Firefox</p>
+<h3>C2-сервер (Командный и контрольный)</h3>
+<ul><li><strong>IP-адрес:</strong> 127.0.0.1 (локальный — вероятно, тестовая/демонстрационная сборка)</li><li><strong>Порт:</strong> 8443 (HTTPS)</li><li><strong>Протокол:</strong> WinHTTP с бинарным форматом команд/ответов</li><li><strong>User-Agent:</strong> "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" (имитация браузера)</li><li><strong>Интервал бикона:</strong> Настроен динамически (переменная <code>dword_140096004</code>), с джиттером на основе <code>GetTickCount64()</code></li><li><strong>Таймауты:</strong> Подключение 10с, приём 30с</li></ul>
+<h3>Способности вредоносного ПО</h3>
+<p>#### 1. Кража данных браузеров (sub_14000F9D1)</p>
+<ul><li><strong>Chrome:</strong> Запускает <code>chrome.exe</code>, расшифровывает куки через DPAPI (<code>CryptUnprotectData</code>), читает <code>Local State</code> для получения мастер-ключа</li><li><strong>Edge:</strong> Аналогично Chrome (<code>msedge.exe</code>)</li><li><strong>Firefox:</strong> Читает куки в чистом виде из профилей</li><li>Пути: <code>%APPDATA%\Google\Chrome\User Data\Default\Network\Cookies</code> и аналогичные</li></ul>
+<p>#### 2. Кража токенов приложений</p>
+<ul><li><strong>Discord:</strong> Проверяет запуск <code>discord.exe</code>, извлекает токены из LevelDB</li><li><strong>Telegram:</strong> Проверяет запуск, извлекает данные</li></ul>
+<p>#### 3. Захват экрана и веб-камеры</p>
+<ul><li><strong>Экран:</strong> GDI32 API — <code>BitBlt</code>, <code>CreateCompatibleBitmap</code>, <code>GetDIBits</code> для скриншотов</li><li><strong>Веб-камера:</strong> AVICAP32 — <code>capCreateCaptureWindowA</code> для захвата видео</li></ul>
+<p>#### 4. Управление процессами</p>
+<ul><li>Перечисление процессов: <code>Process32First</code>, <code>Process32Next</code></li><li>Создание процессов: <code>CreateProcessA</code> (5 вызовов в обработчике команд)</li><li>Завершение процессов: <code>TerminateProcess</code></li><li>Инъекция в память: <code>WriteProcessMemory</code>, <code>OpenProcess</code></li></ul>
+<p>#### 5. Персистентность (установка на автозагрузку)</p>
+<ul><li><strong>Registry Run key:</strong> <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code></li><li>Использование <code>RegCreateKeyExA</code>, <code>RegSetValueExA</code> для записи пути к бинарнику</li><li>Также поддерживает удаление персистентности через <code>RegDeleteValueA</code></li></ul>
+<p>#### 6. Операции с реестром</p>
+<ul><li>Полный доступ к реестру: <code>RegOpenKeyExA</code>, <code>RegQueryValueExA</code>, <code>RegEnumKeyExA</code>, <code>RegEnumValueA</code></li><li>Поддержка всех хивов: HKCR, HKCU, HKLM</li></ul>
+<p>#### 7. Сетевые операции</p>
+<ul><li>Перечисление TCP-соединений: <code>GetExtendedTcpTable</code> (IPHLPAPI)</li><li>Сетевая коммуникация через WinHTTP</li></ul>
+<p>#### 8. Выполнение PowerShell</p>
+<ul><li>Строка: <code>powershell -Command "Add-Type -AssemblyName System.Speech; $s = New-Object System.Speech.Synthesis.SpeechSynthesizer; $s.Speak("</code> — синтез речи через PowerShell</li></ul>
+<p>#### 9. Шифрование</p>
+<ul><li><strong>DPAPI:</strong> <code>CryptUnprotectData</code> для расшифровки данных браузеров и токенов</li><li>Использование <code>bcrypt</code> DLL</li></ul>
+<h3>Импортируемые модули</h3>
+<table><thead><tr><th>Модуль</th><th>Количество</th><th>Назначение</th></tr></thead><tbody><tr><td>KERNEL32</td><td>99</td><td>Основные операции Windows</td></tr><tr><td>USER32</td><td>26</td><td>UI и взаимодействие</td></tr><tr><td>ADVAPI32</td><td>16</td><td>Реестр, сервисы, безопасность</td></tr><tr><td>api-ms-win-crt-runtime-l1-1-0</td><td>14</td><td>C runtime (Rust)</td></tr><tr><td>WS2_32</td><td>13</td><td>Сокеты</td></tr><tr><td>WINMM</td><td>8</td><td>Мультимедиа/таймеры</td></tr><tr><td>WINHTTP</td><td>8</td><td>HTTP-клиент для C2</td></tr><tr><td>GDI32</td><td>7</td><td>Графика/скриншоты</td></tr><tr><td>bcrypt</td><td>6</td><td>Криптография</td></tr><tr><td>AVICAP32</td><td>1</td><td>Захват видео с камеры</td></tr><tr><td>CRYPT32</td><td>1</td><td>DPAPI</td></tr><tr><td>IPHLPAPI</td><td>1</td><td>Перечисление сетей</td></tr></tbody></table>
+<h3>Интересные константы и IOCs</h3>
+<ul><li><strong>C2 порт:</strong> 8443 (0x20FB)</li><li><strong>Интервал бикона по умолчанию:</strong> Находится в <code>dword_140096004</code></li><li><strong>Размер буфера команд:</strong> 65536 (0x10000)</li><li><strong>Ключ реестра:</strong> <code>Software\Microsoft\Windows\CurrentVersion\Run</code></li><li><strong>Пользовательский агент:</strong> <code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36</code></li></ul>
+<h3>Замечания по анализу</h3>
+<p>1. <strong>C2 на localhost:</strong> IP-адрес 127.0.0.1 указывает на то, что это, вероятно, демонстрационная или тестовая сборка, либо C2-адрес устанавливается динамически. 2. <strong>Rust-сборка:</strong> Использование Rust для вредоносного ПО становится всё более распространённым благодаря производительности, отсутствию необходимости в C runtime и встроенной поддержке многопоточности. 3. <strong>Бинарный протокол:</strong> Команды передаются в бинарном формате с 32-битными типами команд и длинами, что затрудняет анализ трафика. 4. <strong>Экспоненциальный откат:</strong> При потере связи с C2 интервал между попытками увеличивается (5с → 10с → 20с → ... → 60с максимум).</p>
+<h3>Вывод</h3>
+<p>Это функционально полный RAT, написанный на Rust, с возможностями кражи данных из браузеров и мессенджеров, захвата экрана и веб-камеры, управления процессами, установки персистентности и выполнения удалённых команд через HTTP/S C2-сервер. Архитектура с бинарным протоколом команд и динамическим интервалом бикона делает обнаружение сложным.</p>
+    </div>
+  </div>
+</body>
+</html>
