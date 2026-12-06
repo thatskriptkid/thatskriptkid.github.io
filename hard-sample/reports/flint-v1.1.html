@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отчет · Flint-v1.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071018;
+      --ink: #f3f6fb;
+      --muted: #9aabc0;
+      --line: rgba(160, 196, 232, .16);
+      --cyan: #5ee0c7;
+      --num: #7ec8ff;
+      --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      --mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 8% -10%, rgba(94, 224, 199, .14), transparent 55%),
+        radial-gradient(720px 380px at 100% 0%, rgba(126, 200, 255, .12), transparent 50%),
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        repeating-linear-gradient(90deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        linear-gradient(180deg, #0a1624, var(--bg));
+    }
+    .stage {
+      width: min(900px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+    .back {
+      display: inline-block;
+      margin: 0 0 18px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .back:hover { text-decoration: underline; }
+    .kicker {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .meta {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta code {
+      font-family: var(--mono);
+      font-size: .92em;
+      color: var(--cyan);
+    }
+    .report {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 30px;
+      background: linear-gradient(180deg, rgba(18, 34, 52, .82), rgba(10, 20, 32, .78));
+      overflow-x: auto;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report h1, .report h2, .report h3, .report h4 {
+      color: var(--ink);
+      letter-spacing: -.01em;
+      margin: 1.4em 0 .55em;
+      line-height: 1.25;
+    }
+    .report h1 { font-size: 1.55em; margin-top: 0; }
+    .report h2 { font-size: 1.28em; color: var(--num); }
+    .report h3 { font-size: 1.12em; }
+    .report p { margin: 0 0 1em; }
+    .report ul, .report ol { margin: 0 0 1em; padding-left: 1.35em; }
+    .report li { margin: 0.25em 0; }
+    .report code {
+      font-family: var(--mono);
+      font-size: .9em;
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report pre {
+      margin: 0 0 1.1em;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(7, 16, 24, .72);
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #d5e6f5;
+    }
+    .report pre code { color: inherit; }
+    .report table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 1.2em;
+      font-size: 15px;
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .report th, .report td {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report th {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.03);
+    }
+    .report strong { color: #fff; font-weight: 600; }
+    .foot {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/hard-sample-chrome.css">
+</head>
+<body>
+  <header class="osa-chrome" aria-label="Order Of Six Angles">
+    <div class="osa-chrome__inner">
+      <a class="osa-chrome__brand" href="/" aria-label="Order Of Six Angles">
+        <img class="osa-chrome__mark" src="/assets/images/orderofsixangles_art/ada.png" alt="Order Of Six Angles logo">
+        <span class="osa-chrome__copy">
+          <span class="osa-chrome__eyebrow">security research</span>
+          <span class="osa-chrome__title">Order Of Six Angles</span>
+        </span>
+      </a>
+      <nav class="osa-chrome__nav" aria-label="Primary navigation">
+        <a class="osa-chrome__link" href="/">Home</a>
+        <a class="osa-chrome__link" href="/samples/">Samples</a>
+        <a class="osa-chrome__link is-active" href="/hard-sample/">Local LLM Testing</a>
+        <a class="osa-chrome__link" href="/art/">Art</a>
+        <a class="osa-chrome__link" href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+    <div class="stage">
+    <a class="back" href="../index.html">← Все модели</a>
+    <p class="kicker">Финальный ответ модели</p>
+    <h1>Flint-v1.1</h1>
+    <div class="report">
+<h1>Статический анализ бинала (V5 IDA, read-only)</h1>
+<h2>Общая информация</h2>
+<ul><li>Формат: PE для AMD64, 64-бит, image base 0x140000000; summary: <code>metapc</code>, entry: <code>start @ 0x140045A50</code>; функций 1278, сегментов 8, строк 806.</li><li><code>pe_entry</code> совпадает с <code>program_entry</code> (<code>start</code> @ 0x140045A50). Есть три TLS-колбэка (<code>TlsCallback_0/1/2</code>, адреса 0x140024610, 0x140045AE0, 0x140045B70) — признаки CRT/runtime (<code>std::thread_local</code> guard); по инструкциям они не декомпилировались и не анализировались.</li><li>Имя файла бинала не определено; внутри строк есть пути компиляции: <code>src/main.rs</code>, <code>src/modules/registry.rs</code>, <code>src/modules/services.rs</code>, <code>src/modules/network.rs</code>, <code>src/modules/clipboard.rs</code>, <code>src/modules/webcam.rs</code>, <code>src/modules/screenshot.rs</code>, <code>src/modules/persist.rs</code>, <code>src/modules/stealer.rs</code>, <code>src/modules/ransomware.rs</code>, <code>src/modules/keylog.rs</code>, <code>src/modules/postex.rs</code>, <code>src/modules/socks5.rs</code>, <code>src/modules/fun.rs</code>.</li></ul>
+<h2>Регистр и персистентность (registry.rs, persist.rs)</h2>
+<ul><li><code>sub_14000F550</code> (315 байт, полная декомпиляция): <code>RegCreateKeyExA(HKEY, "Software\\RATConfig", ...)</code> с доступом <code>KEY_WRITE</code> (0x20006), затем <code>RegSetValueExA(hKey, "persist_name", 0, REG_SZ=1, ...)</code> — то есть в HKCU создаётся ключ <code>Software\RATConfig</code> и записывается значение с именем <code>persist_name</code> (тип REG_SZ).</li><li>Строка <code>Software\Microsoft\Windows\CurrentVersion\Run</code> (0x14007fd88) имеет 2 xref внутри <code>sub_140003CA0</code>; в этой же функции есть <code>RegCreateKeyExA</code>, <code>RegSetValueExA</code> (вызовы на 0x140007817, 0x140009f66, 0x14000bfe2), <code>RegOpenKeyExA</code>, <code>RegQueryValueExA</code>, <code>RegDeleteKeyA</code>, <code>RegDeleteValueA</code>. Точное имя записываемого значения под ключ Run не извлечено.</li><li>Импорт ADVAPI32: RegCreateKeyExA, RegSetValueExA, RegOpenKeyExA, RegQueryValueExA, RegDeleteKeyA, RegDeleteValueA, RegCloseKey.</li></ul>
+<h2>Процессы</h2>
+<ul><li>Хелпер <code>sub_140003A26</code> (632 б., полная декомпиляция): <code>CreatePipe</code>, <code>SetHandleInformation</code>, <code>CreateProcessA</code> с <code>STARTUPINFO</code> (hStdOutput/hStdError = пайп-дескриптору, bInheritHandles=1, флаги 0x08000000), затем цикл <code>ReadFile</code> из пайпа и <code>WaitForSingleObject(..., 60000)</code>; вывод целевого процесса захватывается в буфер.</li><li><code>CreateProcessA</code> вызывается 5 раз внутри <code>sub_140003CA0</code>; <code>sub_140003A26</code> вызывается из <code>sub_140003CA0</code> 4 раза.</li><li><code>sub_14000DD36</code> (632 б., полная декомпиляция): <code>OpenProcess</code> (dwDesiredAccess = 0x1F0FFF = PROCESS_ALL_ACCESS), <code>VirtualAllocEx</code> (MEM_COMMIT|MEM_RESERVE, PAGE_EXECUTE_READWRITE), <code>WriteProcessMemory</code>, <code>CreateRemoteThread</code> — инжекция удалённого потока в существующий процесс.</li><li>Поиск файлов: <code>sub_14000F9D1</code> (3515 б., полная декомпиляция) — обход каталогов через <code>FindFirstFileA</code>/<code>FindNextFileA</code> и проверка имён <code>chrome.exe</code>, <code>msedge.exe</code>, <code>firefox.exe</code>, <code>discord.exe</code>, <code>telegram.exe</code>; подписка на <code>..</code>. Есть рекурсивные обходники <code>sub_14000E023</code> и <code>sub_14000CCD3</code> (FindFirstFileA/FindNextFileA, рекурсия по поддиректориям).</li><li>Чтение файлов: <code>sub_14000364F</code> (315 б., полная декомпиляция) — <code>CreateFileA</code> (GENERIC_READ, OPEN_EXISTING) + <code>ReadFile</code>; при ошибке «Error: cannot open file».</li></ul>
+<h2>Сервисы (services.rs)</h2>
+<ul><li>В <code>sub_140003CA0</code>: <code>EnumServicesStatusExA</code> (2 вызова), <code>OpenServiceA</code> (2), <code>StartServiceA</code> (1), <code>ControlService</code> (1), <code>CloseServiceHandle</code>. Импорт ADVAPI32: CloseServiceHandle, ControlService, EnumServicesStatusExA, OpenSCManagerA, OpenServiceA, StartServiceA. Строки состояний сервисов: <code>RunningStoppedOther</code>, <code>stop</code>, <code>system</code>.</li></ul>
+<h2>Сеть (network.rs)</h2>
+<ul><li><code>sub_140001000</code> (2223 б., полная декомпиляция): «Initializing HTTP transport...», затем <code>WinHttpOpenRequest</code> (dwFlags = 0x100 = WINHTTP_FLAG_BYPASS_PROXY_CACHE), <code>WinHttpSendRequest</code>, <code>WinHttpReceiveResponse</code>, <code>WinHttpReadData</code>, <code>WinHttpCloseHandle</code>; строки «HTTP transport initialized.», «Entering beacon loop...», «Registered. Entering main loop.», ошибки «HttpOpen FAILED (error=», «HttpSendRequest FAILED (GetLastError=», «WinHttpReceiveResponse FAILED». Поток: цикл с <code>Sleep</code> (5000/10000/20000/5000 мс), запросы verb/object, ответы парсятся и передаются в <code>sub_140003CA0</code> (п.с.: вызов <code>sub_140003CA0</code> из <code>sub_140001000</code> на 0x1400015d7).</li><li><code>GetExtendedTcpTable</code> (IPHLPAPI) с таблицей, заголовок <code>PROTO  LOCAL ADDRESS          REMOTE ADDRESS         STATE       PID</code>.</li></ul>
+<h2>Крипт / дешифровка</h2>
+<ul><li>Импорт CRYPT32: <code>CryptUnprotectData</code>; импорт bcrypt: 6 функций (CryptUnprotectData связан с sub_140002E2A).</li><li>Магия <code>ENCRYPTED_RAT_1</code> (15 б., 0x14007ef70) имеет 3 xref; <code>sub_14000CCD3</code> (1136 б., полная декомпиляция) читает файл (до 10 МБ), проверяет сигнатуру из 15 байт и, если совпадает, перезаписывает файл через <code>WriteFile</code> + <code>SetEndOfFile</code> — файлы с такой сигнатурой обрабатываются как зашифрованные.</li><li>Строки: «Cannot decrypt master key.» (в <code>sub_14000F9D1</code>), «[Chrome] Decrypting cookies...», «[Firefox] Reading cookies (plaintext)...», «[Edge] Decrypting cookies...», «Cannot get AppData.».</li></ul>
+<h2>Графика, вебкам, системная информация</h2>
+<ul><li>GDI (GDI32): <code>CreateCompatibleDC</code>, <code>CreateCompatibleBitmap</code>, <code>GetDIBits</code>, <code>SelectObject</code>, <code>DeleteDC</code>, <code>DeleteObject</code>, <code>BitBlt</code>, <code>CloseClipboard</code>; AVICAP32: <code>capCreateCaptureWindowA</code> (3 использования); KERNEL32: <code>EnumWindows</code> (3 использования), <code>AddVectoredExceptionHandler</code>.</li><li>Строки модулей: <code>Webcam</code>, <code>Error: no webcam found</code>, <code>Error: cannot create capture window</code>, <code>Error: no image in clipboard</code>, <code>Error: no text in clipboard</code>, <code>Error: cannot open clipboard</code>, <code>HWND TITLE</code>, <code>Error: invalid PID</code>, <code>=== System Info ===</code>, <code>x64x86ARMARM64Unknown</code>, <code>Error: PE too small</code>, <code>Error: COFF too small</code>, <code>.ldb.log</code>, <code>registry</code>.</li></ul>
+<h2>Известные строки и имена (лиды, не доказательства)</h2>
+<ul><li><code>[Chrome] Not running.</code>, <code>[Firefox] Not running.</code>, <code>[Edge] Not running.</code>, <code>Discord is not running.</code>, <code>Telegram is not running.</code>, <code>Telegram is not running.</code> / <code>Telegram tdata not found.</code>, <code>discord.exe</code>, <code>telegram.exe</code>, <code>.ldb.log</code>.</li></ul>
+<h2>Ограничения</h2>
+<ul><li><code>sub_140003CA0</code> (35822 б.) имеет режим декомпиляции <code>degraded_lift_oversized</code> (optimized pseudocode превышает лимит целой функции); детали этого гигантского тела взят из capability map, instruction profile, relationships, referenced strings и function_strings, а не из полной декомпиляции.</li><li>TLS-колбэки не декомпилировались (CRT/runtime по execution_note).</li><li>Точное значение реестра под ключом <code>Software\Microsoft\Windows\CurrentVersion\Run</code>, точные командные строки запускаемых процессов и сигнатуры ключей шифрования за пределами найденных данных не установлены.</li></ul>
+<p>Ключевые адреса функций: <code>sub_140001000</code> (beacon/WinHTTP), <code>sub_140003CA0</code> (реестр, сервисы, процессы, файлы), <code>sub_140003A26</code> (процесс с пайпами), <code>sub_14000F9D1</code> (поиск файлов браузеров), <code>sub_14000F550</code> (RATConfig/persist_name), <code>sub_14000CCD3</code> (дешифт ENCRYPTED_RAT_1), <code>sub_14000DD36</code> (инжекция), <code>sub_14000E023</code>, <code>sub_14000364F</code>, <code>sub_140002644</code>.</p>
+    </div>
+  </div>
+</body>
+</html>
