@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Отчет · Qwen3.8-Flash-Next</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #071018;
+      --ink: #f3f6fb;
+      --muted: #9aabc0;
+      --line: rgba(160, 196, 232, .16);
+      --cyan: #5ee0c7;
+      --num: #7ec8ff;
+      --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+      --mono: "Source Code Pro", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 420px at 8% -10%, rgba(94, 224, 199, .14), transparent 55%),
+        radial-gradient(720px 380px at 100% 0%, rgba(126, 200, 255, .12), transparent 50%),
+        repeating-linear-gradient(0deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        repeating-linear-gradient(90deg, transparent 0 31px, rgba(126, 200, 255, .045) 31px 32px),
+        linear-gradient(180deg, #0a1624, var(--bg));
+    }
+    .stage {
+      width: min(900px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 36px 0 64px;
+    }
+    .back {
+      display: inline-block;
+      margin: 0 0 18px;
+      color: var(--cyan);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .back:hover { text-decoration: underline; }
+    .kicker {
+      color: var(--cyan);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin: 0 0 10px;
+    }
+    h1 {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .meta {
+      margin: 0 0 28px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta code {
+      font-family: var(--mono);
+      font-size: .92em;
+      color: var(--cyan);
+    }
+    .report {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px 30px;
+      background: linear-gradient(180deg, rgba(18, 34, 52, .82), rgba(10, 20, 32, .78));
+      overflow-x: auto;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report h1, .report h2, .report h3, .report h4 {
+      color: var(--ink);
+      letter-spacing: -.01em;
+      margin: 1.4em 0 .55em;
+      line-height: 1.25;
+    }
+    .report h1 { font-size: 1.55em; margin-top: 0; }
+    .report h2 { font-size: 1.28em; color: var(--num); }
+    .report h3 { font-size: 1.12em; }
+    .report p { margin: 0 0 1em; }
+    .report ul, .report ol { margin: 0 0 1em; padding-left: 1.35em; }
+    .report li { margin: 0.25em 0; }
+    .report code {
+      font-family: var(--mono);
+      font-size: .9em;
+      color: var(--cyan);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report pre {
+      margin: 0 0 1.1em;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(7, 16, 24, .72);
+      overflow-x: auto;
+      max-width: 100%;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-family: var(--mono);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #d5e6f5;
+    }
+    .report pre code { color: inherit; }
+    .report table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 1.2em;
+      font-size: 15px;
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    .report th, .report td {
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      text-align: left;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .report th {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: rgba(255,255,255,.03);
+    }
+    .report strong { color: #fff; font-weight: 600; }
+    .foot {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/css/hard-sample-chrome.css">
+</head>
+<body>
+  <header class="osa-chrome" aria-label="Order Of Six Angles">
+    <div class="osa-chrome__inner">
+      <a class="osa-chrome__brand" href="/" aria-label="Order Of Six Angles">
+        <img class="osa-chrome__mark" src="/assets/images/orderofsixangles_art/ada.png" alt="Order Of Six Angles logo">
+        <span class="osa-chrome__copy">
+          <span class="osa-chrome__eyebrow">security research</span>
+          <span class="osa-chrome__title">Order Of Six Angles</span>
+        </span>
+      </a>
+      <nav class="osa-chrome__nav" aria-label="Primary navigation">
+        <a class="osa-chrome__link" href="/">Home</a>
+        <a class="osa-chrome__link" href="/samples/">Samples</a>
+        <a class="osa-chrome__link is-active" href="/hard-sample/">Local LLM Testing</a>
+        <a class="osa-chrome__link" href="/art/">Art</a>
+        <a class="osa-chrome__link" href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+    <div class="stage">
+    <a class="back" href="../index.html">← Все модели</a>
+    <p class="kicker">Финальный ответ модели</p>
+    <h1>Qwen3.8-Flash-Next</h1>
+    <div class="report">
+<h1>Отчёт по вредоносному поведению (по каждому поведению: код → артефакты)</h1>
+<p><strong>Объект:</strong> PE64 (AMD64), image base <code>0x140000000</code>, точка входа <code>start</code> @ <code>0x140045A50</code> (совпадает с <code>program_entry</code>); TLS‑колбэки <code>TlsCallback_0</code> @ <code>0x140024610</code> (runtime Rust), <code>TlsCallback_1</code> @ <code>0x140045AE0</code>, <code>TlsCallback_2</code> @ <code>0x140045B70</code> — выполняются до точки входа, являются служебной обвязкой и не относятся к вредоносной логике. Экспортов нет. 1278 функций, 806 строк. Сборка на Rust (пути <code>src/modules/*.rs</code>, <code>src/transport/beacon.rs</code>, <code>src/engine/exec.rs</code>, <code>src/util/crypto.rs</code>).</p>
+<p><strong>Общий диспетчер всех модулей:</strong> <code>sub_140003CA0</code> (35 822 байта, 7265 инструкций, 819 вызовов, 189 уникальных callee) — вызывается только из цикла C2‑биткоина <code>sub_140001000</code>. Почти все «модули» инлайнятся в него; отдельные функции существуют для exec, стилера, cookie, persist, socks5, keylog.</p>
+<h2>0. Протокол управления (базис для всех пунктов)</h2>
+<p><strong>Код</strong></p>
+<ul><li>Транспорт: <code>sub_1400122FE</code> (инициализация), <code>sub_140001000</code> (цикл задач, <code>__noreturn</code>), <code>sub_140012584</code> (POST результата), <code>sub_1400128AB</code> (регистрация), <code>sub_14001286D</code>/<code>sub_14001282A</code> (построение GET‑запроса/пути).</li><li>Цикл: регистрация → <code>GET /api/rat/{id}/commands</code> → разбор TLV (<code>u32 тип</code>, <code>u32 длина</code>, payload) в буфере <code>0x10000</code> → <code>sub_140003CA0(...)</code> → <code>POST /api/rat/{id}/output</code>; тип <code>70</code> меняет интервал опроса; при флаге из ответа — <code>ExitProcess(0)</code>; пауза <code>1000*интервал</code> с джиттером по <code>GetTickCount64()</code>; backoff до 60 с до регистрации и до 120 с при сетевых ошибках.</li></ul>
+<p><strong>Артефакты</strong></p>
+<ul><li>C2: <code>127.0.0.1</code>, порт <code>0x20FB</code> = <strong>8443</strong> (литералы в <code>.rdata</code> <code>0x14007DAF0</code> → <code>127.0.0.1</code>, рядом <code>FB 20</code>; строка запуска <code>RAT starting.</code>).</li><li>User‑Agent: <code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36</code> (<code>0x140080D0D</code>).</li><li>Таймауты: <code>WinHttpSetTimeouts(10000, 10000, 30000, 30000)</code>; <code>WinHttpOpen(..., WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, NULL, NULL, 0)</code>; <code>WinHttpOpenRequest(..., dwFlags=0x100)</code>.</li><li>URI‑шаблоны (format‑блобы в <code>.rdata</code>): <code>/api/rat/{id}/commands</code> (<code>0x140080E6D</code>), <code>/api/rat/{id}/output</code> (<code>0x140080E09</code>… <code>0x140080E69</code>), <code>/api/rat/{id}/stream</code> (<code>0x14007EFCB</code>), <code>/api/rat/{id}/clipper_log</code> (<code>0x14007FA62</code>), <code>/api/rat/{id}/steal?label={}</code> (<code>0x14007FFE3</code>), <code>i/rat/register?id=</code> (<code>0x140080F8C</code>).</li><li>Пакет регистрации (322 байта, <code>0x142</code>): тег <code>0x0000000152415431</code>; <code>GetComputerNameA</code> (смещ. 20); <code>GetUserNameA</code> (смещ. 84); литерал <code>Windows</code> (смещ. 148); литерал <code>0.0.0.0</code> (смещ. 276). ID бота: FNV‑1a (<code>0x811C9DC5</code>, <code>0x1000193</code>) от имени компьютера ⊕ <code>GetTickCount64()</code>, fallback <code>0x1234567890ABCDEF</code>, 16 hex‑символов.</li><li>Значения по умолчанию в <code>.data</code>: <code>dword_140096000 = 20</code> (джиттер), <code>dword_140096004 = 5</code> (интервал, с).</li><li>Сообщения: <code>Initializing HTTP transport...</code>, <code>Entering beacon loop...</code>, <code>Registered. Entering main loop.</code>, <code>Registering with C2: </code>, <code>Register: HTTP error </code>, <code>HttpOpen FAILED (error=</code>, <code>WinHttpConnect FAILED</code>, <code>HttpSendRequest FAILED (GetLastError=</code>, <code>src/transport/beacon.rs</code>.</li></ul>
+<h2>1. Скрытое исполнение произвольных shell‑команд</h2>
+<p><strong>Код:</strong> <code>sub_140003A26</code> (exec‑хелпер), 4 сайта вызова из диспетчера: <code>0x140005F7F</code>, <code>0x140006092</code>, <code>0x140006C19</code>, <code>0x140007200</code>; сам <code>CreateProcessA</code> @ <code>0x140003B94</code>.</p>
+<p><strong>Детали</strong></p>
+<ul><li><code>CreatePipe(&amp;hRead,&amp;hWrite, {nLength=24, bInheritHandle=TRUE}, 0)</code>, <code>SetHandleInformation(hRead, HANDLE_FLAG_INHERIT=1, 0)</code>.</li><li><code>STARTUPINFOA{ cb=104, dwFlags=0x100 (STARTF_USESTDHANDLES), hStdOutput=hWrite, hStdError=hWrite }</code>.</li><li><code>CreateProcessA(NULL, cmdline, NULL, NULL, bInheritHandles=1, dwCreationFlags=0x08000000 (<strong>CREATE_NO_WINDOW</strong>), NULL, NULL, &amp;si, &amp;pi)</code> → окно не создаётся.</li><li>Вывод читается <code>ReadFile</code> в буфер задачи; <code>WaitForSingleObject(hProcess, 0xEA60 = 60 с)</code>.</li></ul>
+<p><strong>Артефакты/IOC</strong></p>
+<ul><li>Строковые шаблоны: <code>cmd.exe /c {}</code> (0x14007E2CB, <code>src/engine/exec.rs</code>), <code>cmd.exe /c "{}"</code> (<code>0x14007FE34</code>), <code>{} /c "{}"</code> (<code>0x14007FE2D</code>), <code>{} /c {}</code> (<code>0x14007E2CC</code>).</li><li>Строки ошибок: <code>Error: need path and data</code>, <code>Error</code>, <code>Error: invalid PID</code>.</li></ul>
+<h2>2. Закрепление (персистентность)</h2>
+<p><strong>Код</strong></p>
+<ul><li>Сохранение имени: <code>sub_14000F550</code> → <code>RegCreateKeyExA(hKey=HKEY_CURRENT_USER (0x80000001), "Software\RATConfig", Reserved=0, lpClass=NULL, 0, samDesired=0x20006 (<strong>KEY_WRITE</strong>), …)</code>; <code>RegSetValueExA(hKey, "persist_name", 0, <strong>REG_SZ</strong>, data, len)</code>; <code>RegCloseKey</code>. Сайты вызова: <code>0x140004F21</code>, <code>0x1400075E1</code>.</li><li>Запись в автозапуск: ссылки на <code>Software\Microsoft\Windows\CurrentVersion\Run</code> из диспетчера @ <code>0x140004F51</code> и <code>0x14000C4F8</code>; сайты <code>RegSetValueExA</code> внутри диспетчера: <code>0x140009F66</code>, <code>0x14000BFE2</code>; <code>RegOpenKeyExA</code> — 9 сайтов, <code>RegCreateKeyExA</code> — 1, <code>RegDeleteValueA</code> — 4, <code>RegDeleteKeyA</code> — 2 (установка и снятие закрепления).</li><li>Копирование себя: <code>GetModuleFileNameA</code> @ <code>0x140009E71</code>, <code>0x14000A1C9</code> (путь собственного файла) и <code>0x14000F4FC</code> (рядом с persist‑функцией); <code>CopyFileA</code> @ <code>0x14000868D</code>, <code>0x14000BC14</code>.</li><li>Запуск BAT/ярково-подобного объекта: <code>ShellExecuteA</code> @ <code>0x140004E73</code> с <code>nShowCmd = 0 (<strong>SW_HIDE</strong>)</code>, глагол <code>open</code>.</li></ul>
+<p><strong>Артефакты/IOC (строки <code>src/modules/persist.rs</code>, <code>0x14007FD52</code>–<code>0x14007FE80</code>)</strong></p>
+<ul><li><code>Software\Microsoft\Windows\CurrentVersion\Run</code> (<code>0x14007FD88</code>)</li><li><code>Software\RATConfig</code> (<code>0x14007FE70</code>) + значение <code>persist_name</code> (<code>0x14007FE83</code>)</li><li><code>.lnk</code> (<code>0x14007FE42</code>) — ярлык в Startup</li><li><code>clr.bat</code> (<code>0x14007FE48</code>) — bat‑обёртка</li><li>тело bat: <code>:d\r\ndel "{}"\r\n</code> и <code>el "{}"\r\nif exist "{}" goto d\r\ndel "{}"\r</code> — цикл «ждать → удалить» (самоудаляющийся лаунчер/перезапуск после обновления)</li><li><code>schtasks /delete /tn "{}" /f</code> (<code>0x14007FE25</code>) — удаление задачи планировщика</li><li>селекторы поведения: <code>startup</code> (<code>0x14007E8F9</code>), <code>scheduled</code> (<code>0x14007E8F0</code>), <code>unknown</code></li><li><code>Error: need src and dst</code>, <code>Error: {}</code></li></ul>
+<h2>3. Перехват нажатий клавиш + слежение за активным окном</h2>
+<p><strong>Код</strong></p>
+<ul><li>Поток‑обёртка <code>StartAddress</code> @ <code>0x14000D893</code>: <code>GetCurrentThreadId</code>, <code>GetModuleHandleA(NULL)</code>, <code>SetWindowsHookExA(idHook = <strong>13 = WH_KEYBOARD_LL</strong>, fn, hMod, 0)</code>, цикл <code>GetMessageA/TranslateMessage/DispatchMessageA</code>, <code>UnhookWindowsHookEx</code> при остановке; флаг <code>byte_14009EAF0</code>, хук <code>hhk</code> @ <code>0x14009EAD8</code>.</li><li>Обработчик <code>fn</code> @ <code>0x14000D941</code> (1011 байт): <code>GetForegroundWindow</code> + <code>GetWindowTextA(buf,128)</code> (заголовок активного окна фиксируется при смене фокуса), <code>GetKeyboardState</code>, <code>ToUnicodeEx(vk, scan, kstate, …)</code>, <code>GetAsyncKeyState(16)</code>; спецклавиши: <code>0x08/0x09/0x0D/0x1B/0x20</code>; запись в общий буфер.</li></ul>
+<p><strong>Артефакты</strong></p>
+<ul><li>Буфер: <code>byte_14006DAF0</code>, лимит <code>0xFFFF</code> (64 КиБ), счётчик <code>qword_14009EAD0</code>.</li><li>Маркеры: <code>[ESC]</code> (<code>0x14007F102</code>), <code>[TAB]</code> (<code>0x14007F101</code>), <code>[BACKSPACE]</code> (<code>0x14007F100</code>), шаблон <code>[\x02]\n</code> (0x14007F14D), путь <code>src/modules/keylog.rs</code> (<code>0x14007F107</code>).</li><li>Примечание о доказательности: конкретный сайт отправки журнала клавиш в C2 в рамках разбора не изолирован; модуль является задачей диспетчера, выдача идёт через общий канал <code>POST /api/rat/{id}/output</code>.</li></ul>
+<h2>4. Клиппер: перехват и подмена криптовалютных адресов</h2>
+<p><strong>Код:</strong> блоки <code>src/modules/clipper.rs</code> внутри диспетчера (<code>0x140006…</code>/<code>0x140009…</code>, лог‑формат <code>0x14000…</code>); API буфера обмена: <code>OpenClipboard</code>, <code>GetClipboardData</code>, <code>SetClipboardData</code>, <code>EmptyClipboard</code>, <code>CloseClipboard</code> (импорты USER32 <code>0x14008F74E–0x14008F894</code>).</p>
+<p><strong>Артефакты (<code>0x14007F99B</code>–<code>0x14007F828</code>)</strong></p>
+<ul><li>Распознаваемые префиксы адресов: <code>bc1</code>, <code>ltc1</code>, <code>bitcoincash:q</code>, <code>t3z</code></li><li>Список меток валют: <code>BTC ETH XMR LTC DOGE BCH ZEC</code></li><li>Формат лога: <code>{метка}: {значение} -&gt; {подмена}</code> (<code>4543 C0 02 3A 20 C0 04 20 2D 3E 20</code> @ <code>0x14007FA46</code>)</li><li>Эксфильтрация: <code>POST /api/rat/{id}/clipper_log</code> (<code>0x14007FA62</code>)</li><li>Ошибки: <code>Error: cannot open clipboard</code> (<code>0x14007F870</code>), <code>Error: no text in clipboard</code> (<code>0x140080C60</code>), <code>Error: no image in clipboard</code> (<code>0x14007F908</code>)</li></ul>
+<h2>5. Скрытые скриншоты и выгрузка на C2</h2>
+<p><strong>Код:</strong> GDI32‑цепочка <code>CreateCompatibleDC</code>, <code>CreateCompatibleBitmap</code>, <code>SelectObject</code>, <code>BitBlt</code>, <code>GetDIBits</code>, <code>DeleteDC</code>, <code>DeleteObject</code> (импорты <code>0x14008EC40–0x14008EC70</code>) внутри диспетчера; отправка через <code>sub_140012584</code>.</p>
+<p><strong>Артефакты</strong></p>
+<ul><li><code>src/modules/screenshot.rs</code> (<code>0x14007EFB0</code>)</li><li><code>Error: invalid bitmap</code> (<code>0x14007F8C0</code>)</li><li>Endpoint: <code>/api/rat/{id}/stream</code> (<code>0x14007EFCB</code>)</li></ul>
+<h2>6. Захват изображения/видео с веб‑камеры</h2>
+<p><strong>Код:</strong> <code>capCreateCaptureWindowA</code> (импорт AVICAP32 @ <code>0x14008EC80</code>) внутри диспетчера (область <code>0x14000678C</code>–<code>0x140006894</code>, <code>0x140007E37</code>).</p>
+<p><strong>Артефакты</strong></p>
+<ul><li><code>Webcam</code> (<code>0x14007F7F3</code>), <code>Error: no webcam found</code> (<code>0x14007F828</code>), <code>Error: cannot create capture window</code> (<code>0x14007F958</code>), <code>Error: invalid bitmap</code></li><li><code>src/modules/webcam.rs</code> (<code>0x14007F7FA</code>)</li><li>Кадр передаётся тем же GDI‑конвейером (<code>GetDIBits</code>), что и скриншоты.</li></ul>
+<h2>7. Чтение/запись буфера обмена (кроме клиппера)</h2>
+<p><strong>Код/артефакты:</strong> <code>src/modules/clipboard.rs</code> (<code>0x140080BF8</code>); <code>GetClipboardData</code>/<code>SetClipboardData</code>/<code>EmptyClipboard</code>/<code>OpenClipboard</code>/<code>CloseClipboard</code>; сообщения <code>Error: no text in clipboard</code>, <code>Error: no image in clipboard</code>, <code>Error: cannot open clipboard</code>. Текст/изображение возвращаются как результат задачи в C2.</p>
+<h2>8. Кража cookie и мастер‑ключей Chrome/Edge (DPAPI + AES‑256‑CBC)</h2>
+<p><strong>Код</strong></p>
+<ul><li>Оркестратор: <code>sub_14000F9D1</code> (3515 байт; вызывается из диспетчера @ <code>0x140003D4C</code>).</li><li><code>sub_14000F7EE(&amp;buf, <strong>28 = CSIDL_LOCAL_APPDATA</strong>)</code>, <code>sub_14000F7EE(&amp;buf, <strong>26 = CSIDL_APPDATA</strong>)</code> → <code>SHGetFolderPathA</code> (импорт SHELL32 @ <code>0x14008EC28</code>);</li><li><code>sub_14001078C("chrome.exe",10)</code>, <code>("msedge.exe",10)</code>, <code>("firefox.exe",11)</code> — проверка запуска процесса (в связке с <code>CreateToolhelp32Snapshot</code>, импорт <code>0x14008EF9C</code>);</li><li>чтение <code>Local State</code>, <code>sub_140011613</code> → извлечение/дешифрование мастер‑ключа; <code>sub_140011A49</code>/<code>sub_140002EF5</code> — чтение SQLite‑БД cookie;</li><li>дешифрование значений: <code>sub_140010CBA</code> (2393 байта).</li><li><code>sub_140010CBA</code>: фильтр записей с префиксом <code>enc_value</code> == <strong><code>v10</code> (0x303176)</strong> или <strong><code>v20</code> (0x303276)</strong>; <code>BCryptOpenAlgorithmProvider(&amp;alg, L"AES", NULL, 0)</code>; <code>BCryptSetProperty(alg, L"ChainingMode", &lt;CBC&gt;, 0x20, 0)</code>; <code>BCryptGenerateSymmetricKey(alg, &amp;key, keyObj, 0x200, pbSecret, <strong>0x20 (32 байта)</strong>, 0)</code>; <code>BCryptDecrypt(key, in, len, &amp;padding, NULL, 0, out, outlen, &amp;res, <strong>1 = BCRYPT_BLOCK_PADDING</strong>)</code>; <code>BCryptDestroyKey</code>, <code>BCryptCloseAlgorithmProvider</code>.</li><li>DPAPI: <code>CryptUnprotectData</code> — единственный сайт <code>0x140002E68</code> (функция <code>sub_140002E2A</code>), импорт CRYPT32 @ <code>0x14008EC90</code>.</li></ul>
+<p><strong>Артефакты/IOC</strong></p>
+<ul><li><code>%CSIDL_LOCAL_APPDATA%\Google\Chrome\User Data\Default\Network\Cookies</code> (block <code>0x140080197</code>)</li><li><code>%CSIDL_LOCAL_APPDATA%\Microsoft\Edge\User Data\Default\Network\Cookies</code> (block <code>0x14008025F</code>)</li><li><code>…\Google\Chrome\User Data\Local State</code> и <code>…\Microsoft\Edge\User Data\Local State</code> (<code>0x140080170</code>, <code>0x140080240</code>)</li><li>JSON‑поле <code>encrypted_key</code> (<code>0x140080528</code>)</li><li>Сообщения: <code>[Chrome] Not running.\n[Chrome] Decrypting cookies...\n</code>, <code>[Edge] Not running.\n[Edge] Decrypting cookies...\n</code>, <code>Master key: {} bytes\n</code>, <code>Cookies DB: {} bytes\n</code>, <code>Cannot decrypt master key.\n</code>, <code>No cookies could be decrypted.\n</code>, <code>\n cookies.\n</code></li><li>Экспорт: <code>POST /api/rat/{id}/steal?label={}</code> (<code>0x14007FFE3</code>)</li></ul>
+<h2>9. Кража cookie Firefox (в открытом виде)</h2>
+<p><strong>Код:</strong> та же <code>sub_14000F9D1</code>, ветка Firefox: <code>FindFirstFileA</code> (<code>0x14000FFF7</code>) / <code>FindNextFileA</code> (<code>0x1400106E2</code>) для перечисления профилей (<code>cFileName[260]</code>, фильтр каталогов <code>dwFileAttributes &amp; 0x10</code>, пропуск <code>.</code>), затем чтение SQLite (<code>sub_140002EF5</code>) и разбор полей записей (<code>sub_1400134E8</code>).</p>
+<p><strong>Артефакты</strong></p>
+<ul><li><code>\cookies.sqlite</code> (<code>0x140080315</code>), шаблон пути профиля (<code>0x1400802F8</code>)</li><li><code>[Firefox] Not running.\n[Firefox] Reading cookies (plaintext)...\n</code> (<code>0x14008029A</code>)</li><li><code>No Firefox cookies extracted.\n</code>, <code> Firefox cookies.\n</code></li></ul>
+<h2>10. Кража токенов Discord / Telegram и браузерных сессий</h2>
+<p><strong>Код:</strong> блоки стилера в диспетчере (сайты <code>0x140004354</code>, <code>0x14000453B</code>, <code>0x1400054D9</code>, <code>0x140007592</code>, <code>0x14000A3E7</code>, <code>0x14000B207</code>, <code>0x14000B240</code>, <code>0x14000BAA7</code>), чтение файлов через <code>CreateFileA(GENERIC_READ=0x80000000, OPEN_EXISTING=3)</code>, <code>ReadFile</code>, поиск по LevelDB/SStorage.</p>
+<p><strong>Артефакты</strong></p>
+<ul><li>Процессы: <code>discord.exe</code> (<code>0x14007FFE3</code>), <code>telegram.exe</code> (<code>0x140080325</code>)</li><li>Разметка вывода: <code>=== Discord ===\n</code>, <code>Discord is not running.\nCannot get AppData.\n</code> (<code>0x14007FFEE</code>), <code>Discord LevelDB not found.\n</code> (<code>0x14008004B</code>), <code>.ldb.log</code> (<code>0x140080080</code>), префикс файлов дампа <code>cord_token_</code> (<code>0x1400800A4</code>), <code>No tokens found.\n</code> (<code>0x1400800BD</code>), <code> token(s).\n</code> (<code>0x1400800D6</code>)</li><li>Telegram: <code>Telegram is not running.\n</code> (<code>0x140080331</code>), <code>Telegram tdata not found.\n=== Telegram ===\n</code> (<code>0x140080376</code>)</li><li>Сессии: <code>Cannot enumerate LevelDB.\n=== Browser Sessions ===\n</code> (<code>0x1400800E3</code>)</li><li>Эксфильтрация тем же <code>steal?label=</code> POST.</li></ul>
+<h2>11. Кража криптовалютных кошельков</h2>
+<p><strong>Артефакты/код:</strong> селектор <code>bitcoin_wallet</code> (<code>0x14008060C</code>, сайт <code>0x140008DF8</code>), <code>No wallets found.\n</code> (<code>0x140080677</code>), перечисление каталогов кошельков через <code>FindFirstFileA</code> @ <code>0x140008EAB</code>; выгрузка через <code>POST /api/rat/{id}/steal?label=bitcoin_wallet</code>.</p>
+<h2>12. Удалённое управление реестром как самостоятельная функция</h2>
+<p><strong>Код/импорты ADVAPI32 (<code>0x14008EB48–0x14008EB90</code>)</strong>: <code>RegOpenKeyExA</code>, <code>RegQueryValueExA</code>, <code>RegSetValueExA</code> (0x140009F66, 0x14000BFE2), <code>RegCreateKeyExA</code>, <code>RegDeleteKeyA</code>, <code>RegDeleteValueA</code>, <code>RegEnumKeyExA</code>, <code>RegEnumValueA</code>, <code>RegCloseKey</code>.</p>
+<p><strong>Артефакты</strong></p>
+<ul><li><code>src/modules/registry.rs</code> (<code>0x14008070C</code>), селектор <code>registry</code> (<code>0x14007E8E8</code>)</li><li>Формат вывода: <code>[Subkeys]\n</code> (<code>0x140080788</code>), <code>\n[Values]\n</code> (<code>0x1400807B7</code>), <code>(Default)</code> (<code>0x1400807E0</code>), типы <code>BINARY</code>/<code>EXPAND_SZ</code>/<code>DWORD</code>/<code>MULTI_SZ</code>/<code>OTHER</code> (<code>0x1400807EB–0x1400807FF</code>), <code>(invalid)</code> (<code>0x140080828</code>)</li><li>Ошибки: <code>Error: invalid root key</code> (<code>0x140080758</code>), <code>Error: invalid root</code> (<code>0x140080938</code>), <code>Error: cannot open key</code> (<code>0x1400809C8</code>), <code>Error: cannot read value</code> (<code>0x140080980</code>), <code>Error: need path\valuename</code> (<code>0x1400808B8</code>)</li></ul>
+<h2>13. Управление службами Windows</h2>
+<p><strong>Код/импорты:</strong> <code>OpenSCManagerA</code>, <code>OpenServiceA</code>, <code>EnumServicesStatusExA</code>, <code>StartServiceA</code>, <code>ControlService</code>, <code>CloseServiceHandle</code> (все — внутри <code>sub_140003CA0</code>, область <code>0x140008749</code>).</p>
+<p><strong>Артефакты:</strong> <code>src/modules/services.rs</code> (<code>0x140080AD0</code>); заголовок <code>NAME                          STATE      PID    DISPLAY\n</code> (<code>0x140080AE8</code>); состояния <code>Running/Stopped/Other</code> (<code>0x140080B50</code>).</p>
+<h2>14. Сбор информации о сетевых соединениях</h2>
+<p><strong>Код:</strong> <code>GetExtendedTcpTable</code> (импорт IPHLPAPI @ <code>0x14008EBA8</code>) в области <code>0x140005B4A</code>.</p>
+<p><strong>Артефакты:</strong> <code>src/modules/network.rs</code> (<code>0x14007DBE8</code>); заголовок таблицы <code>PROTO  LOCAL ADDRESS          REMOTE ADDRESS         STATE       PID\n</code> (<code>0x14007FAEE</code>).</p>
+<h2>15. SOCKS5‑прокси на жертве (вход в локальную сеть)</h2>
+<p><strong>Код</strong></p>
+<ul><li>Листенер <code>sub_14000E32E</code>: <code>WSAStartup(0x202)</code>, <code>socket(AF_INET=2, SOCK_STREAM=1, IPPROTO_TCP=6)</code>, <code>setsockopt(SOL_SOCKET=0xFFFF, SO_REUSEADDR=4, 1)</code>, <code>htons(<strong>word_14009EAF8</strong>)</code>, <code>bind(0.0.0.0:port)</code>, <code>listen(16)</code>, <code>accept</code> → <code>CreateThread(sub_14000E4F2)</code>; флаг остановки <code>byte_14009EAFA</code>.</li><li>Соединение <code>sub_14000E4F2</code>: <code>recv</code> заголовка (<code>VER==0x05</code>), <code>send{0x05,0x00}</code> (NO_AUTH), второй <code>CONNECT</code>‑запрос (<code>v30[0]==5 &amp;&amp; v30[1]==1</code>), <code>ATYP==0x01</code> (IPv4, <code>_byteswap_ulong</code>) или <code>ATYP==0x03</code> (домен → <code>inet_addr</code>), иначе ответ <code>0x05 0x08</code>; <code>socket/connect</code> к цели; ответы <code>0x05 0x00</code> (успех), <code>0x05 0x07</code>/<code>0x05 0x04</code> (host unreachable/не удалось разобрать), <code>0x05 0x01</code>, <code>0x05 0x05</code>; ретрансляция <code>recv</code>/<code>send</code> блоками <code>0x2000</code> до остановки, <code>closesocket</code>.</li></ul>
+<p><strong>Артефакты:</strong> <code>src/modules/socks5.rs</code> (<code>0x14007F770</code>); WS2_32‑импорты <code>0x14008F7xx–0x14006B4F0</code> (<code>socket</code>, <code>bind</code>, <code>listen</code>, <code>accept</code>, <code>connect</code>, <code>send</code>, <code>recv</code>, <code>closesocket</code>, <code>setsockopt</code>, <code>htons</code>, <code>inet_addr</code>, <code>WSAStartup</code>, <code>WSACleanup</code>).</p>
+<h2>16. Post‑ex: загрузка произвольного x64 PE в память и исполнение BOF/COFF</h2>
+<p><strong>Код (внутри <code>sub_140003CA0</code>)</strong>: <code>VirtualAlloc</code> @ <code>0x14000AA5D</code> и <code>0x14000B564</code>; <code>VirtualProtect</code> @ <code>0x14000AB38</code>; парсинг заголовков/секций и релокаций; поиск точки входа <code>go</code> в COFF‑таблице символов.</p>
+<p><strong>Артефакты (PE‑загрузчик)</strong>: <code>Error: PE too small</code> (<code>0x14007F490</code>), <code>Error: not a PE file</code> (<code>0x14007F448</code>), <code>Error: invalid PE signature</code> (<code>0x14007F3A8</code>), <code>Error: invalid PE header</code> (<code>0x14007F3F8</code>), <code>Error: only x64 PE supported</code> (<code>0x14007F358</code>), <code>Error: VirtualAlloc failed</code> (<code>0x14007F308</code>).</p>
+<p><strong>Артефакты (COFF/BOF)</strong>: <code>Error: COFF too small</code> (<code>0x14007F6E0</code>), <code>Error: invalid COFF sections</code> (<code>0x14007F5E8</code>), <code>Error: invalid COFF symbol table</code> (<code>0x14007F638</code>), <code>Error: only x64 BOF supported</code> (<code>0x14007F690</code>), <code>Error: no 'go' entry point in BOF</code> (<code>0x14007F548</code>); путь <code>src/modules/postex.rs</code> (<code>0x14007F158</code>).</p>
+<h2>17. Удаление произвольных процессов</h2>
+<p><strong>Код:</strong> <code>OpenProcess</code> (2 сайта: внутри <code>0x140003CA0</code>), <code>TerminateProcess</code> @ <code>0x1400078DE</code> и <code>0x14000A878</code>.</p>
+<p><strong>Артефакты:</strong> <code>Error: invalid PID</code> (<code>0x14007E698</code>); селектор <code>system</code> (<code>0x14007E78B</code>), <code>system_stop</code> (<code>0x14007E780</code>).</p>
+<h2>18. Файловый менеджер / сбор файлов с жертвы</h2>
+<p><strong>Код:</strong> <code>CreateFileA(GENERIC_READ=0x80000000, OPEN_EXISTING=3)</code> @ <code>0x140003F37</code> и др., <code>ReadFile</code> @ <code>0x140003F7A</code>, <code>DeleteFileA</code> @ <code>0x140005D8F</code>, <code>0x14000A82B</code>, <code>0x14000C5D0</code>; <code>CopyFileA</code> @ <code>0x14000868D</code>, <code>0x14000BC14</code>; <code>MoveFileA</code> @ <code>0x1400083D9</code>; <code>FindFirstFileA</code>/<code>FindNextFileA</code> в диспетчере (<code>0x140004469</code>, <code>0x140006350</code>, <code>0x140008EAB</code>) и в отдельных обходчиках каталогов <code>0x14000C88E</code>, <code>0x14000CCD3</code>, <code>0x14000E023</code>; <code>GetModuleFileNameA</code> @ <code>0x14000F4FC</code>.</p>
+<p><strong>Артефакты:</strong> <code>Error: need src and dst</code> (<code>0x14007E4E0</code>), <code>Error: need path and data</code> (<code>0x14007E648</code>), <code>Error: {}</code> (<code>0x14007E3B3</code>).</p>
+<h2>19. Удаление теневых копий и маркер «вымогателя»</h2>
+<p><strong>Код:</strong> запуск скрытой команды через описанный в п.1 exec‑хелпер: строка <code>vssadmin delete shadows /all /quiet</code> (<code>0x14007F7D0</code>), сайт ссылки <code>0x140006C07</code> (непосредственно перед вызовом <code>sub_140003A26</code> @ <code>0x140006C19</code>).</p>
+<p><strong>Артефакты:</strong> путь <code>src/modules/ransomware.rs</code> (<code>0x14007EF08</code>), маркер <code>ENCRYPTED_RAT_1</code> (<code>0x14007EF70</code>), <code>Not implemented</code> (<code>0x14007EE58</code>), <code>Unknown command</code> (<code>0x14007EEE0</code>).</p>
+<p><strong>Ограничение доказательности:</strong> в импортах <strong>нет</strong> функций шифрования на запись (<code>BCryptEncrypt</code> отсутствует, есть только <code>BCryptDecrypt</code> для cookie и <code>CryptUnprotectData</code>); AES‑инструкций в диспетчере не зафиксировано (<code>aes: 0</code>). Поэтому фактическое шифрование файлов подтверждается только косвенно (маркер <code>ENCRYPTED_RAT_1</code>, удаление теневых копий, файловые операции <code>CreateFileA/ReadFile/CopyFileA/MoveFileA</code>); конкретный алгоритм и запись зашифрованных файлов по имеющимся статическим доказательствам не установлены. Возможно, подмодуль реализован частично (<code>Not implemented</code>).</p>
+<h2>20. «Развлекательные»/демонстративные действия</h2>
+<p><strong>Артефакты (<code>src/modules/fun.rs</code>, <code>0x14007F0A0</code>)</strong></p>
+<ul><li>Строка PowerShell: <code>System.Speech.Synthesis.SpeechSynthesizer; $s.Speak('{}')</code> (0x14007EF08… блок <code>0x14007F060</code>) — синтез речи на машине жертвы (озвучка произвольного текста из C2).</li><li>Глагол <code>open</code> + импорт <code>MessageBoxA</code> (USER32 @ <code>0x14008EAC0</code>) и константа <code>Message</code> (<code>0x14007F008</code>, сайты <code>0x140005C52</code>, <code>0x140006023</code>) — вывод сообщений/запуск объектов.</li></ul>
+<h2>21. Маскировка активности (сквозное)</h2>
+<ul><li>Все дочерние процессы создаются с <code>CREATE_NO_WINDOW (0x08000000)</code> (п.1), ShellExecute — с <code>SW_HIDE</code> (п.2).</li><li>Перехват клавиш — низкоуровневым хуком <code>WH_KEYBOARD_LL</code> без внедрения в чужие процессы (in‑process hook).</li><li>Вредоносный функционал собран в один диспетчер задач и активируется только после регистрации на C2 (п.0); до регистрации — только фоновые попытки подключения с backoff.</li><li>Анти‑отладки и мьютекса единственного экземпляра <strong>не обнаружено</strong> (<code>IsDebuggerPresent</code>, <code>CreateMutexA</code> в импортах отсутствуют); <code>AddVectoredExceptionHandler</code> (@ <code>0x1400136EA</code>) относится к рантайму Rust, а не к защите от анализа.</li></ul>
+<h2>Сводная таблица индикаторов</h2>
+<table><thead><tr><th>Тип</th><th>Значение</th></tr></thead><tbody><tr><td>C2</td><td><code>127.0.0.1:8443</code> (HTTP/WinHTTP), статический</td></tr><tr><td>User‑Agent</td><td><code>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36</code></td></tr><tr><td>URL</td><td><code>/api/rat/register?id=</code>, <code>/api/rat/{id}/commands</code>, <code>/api/rat/{id}/output</code>, <code>/api/rat/{id}/steal?label=</code>, <code>/api/rat/{id}/clipper_log</code>, <code>/api/rat/{id}/stream</code></td></tr><tr><td>Реестр</td><td><code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code>; <code>HKCU\Software\RATConfig</code> → <code>persist_name</code> (REG_SZ)</td></tr><tr><td>Файлы</td><td><code>clr.bat</code>, <code>*.lnk</code> (Startup), <code>&lt;persist_name&gt;</code>, дампы <code>cord_token_*</code>, <code>cookies.sqlite</code> (чтение)</td></tr><tr><td>Пусти целей</td><td><code>%LOCALAPPDATA%\Google\Chrome\User Data\{Local State, Default\Network\Cookies}</code>; <code>%LOCALAPPDATA%\Microsoft\Edge\User Data\{Local State, Default\Network\Cookies}</code>; <code>%APPDATA%\Mozilla\Firefox\Profiles\*\cookies.sqlite</code>; LevelDB Discord; tdata Telegram; каталоги биткоин‑кошельков</td></tr><tr><td>Команды</td><td><code>cmd.exe /c …</code>, <code>vssadmin delete shadows /all /quiet</code>, <code>schtasks /delete /tn "&lt;имя&gt;" /f</code>, <code>powershell … System.Speech.Synthesis.SpeechSynthesizer … Speak(...)</code></td></tr><tr><td>Процессы‑маркеры</td><td><code>chrome.exe</code>, <code>msedge.exe</code>, <code>firefox.exe</code>, <code>discord.exe</code>, <code>telegram.exe</code></td></tr><tr><td>Внутренние теги</td><td><code>0x0000000152415431</code> (пакет регистрации), <code>ENCRYPTED_RAT_1</code>, <code>encrypted_key</code>, <code>v10</code>/<code>v20</code> (префиксы DPAPI/AES), ID бота = FNV‑1a⊕tickcount (16 hex)</td></tr><tr><td>Пути сборки (YARA‑пригодные)</td><td><code>src/modules/{ransomware,screenshot,clipboard,registry,services,network,clipper,persist,stealer,keylog,postex,socks5,webcam,fun}.rs</code>, <code>src/transport/beacon.rs</code>, <code>src/engine/exec.rs</code>, <code>src/util/crypto.rs</code></td></tr><tr><td>Ключевые функции</td><td><code>sub_140001000</code> (биткоин), <code>sub_1400122FE</code> (WinHTTP), <code>sub_1400128AB</code> (регистрация), <code>sub_140012584</code> (POST), <code>sub_140003CA0</code> (диспетчер), <code>sub_140003A26</code> (exec), <code>sub_14000F550</code> (persist‑имя), <code>sub_14000F9D1</code> (стайлер), <code>sub_140010CBA</code> (AES cookie), <code>sub_14000D893</code>/<code>fn@0x14000D941</code> (keylog), <code>sub_14000E32E</code>/<code>sub_14000E4F2</code> (SOCKS5)</td></tr></tbody></table>
+<p>Итог: по статике файл является полнофункциональным RAT/инфостилером на Rust с 20 подтверждёнными группами вредоносного поведения; адрес C2 <code>127.0.0.1:8443</code> указывает на отладочную сборку того же семейства, что ограничивает утилитарность сетевого IOC, но не влияет на полноту поведенческой картины.</p>
+    </div>
+  </div>
+</body>
+</html>

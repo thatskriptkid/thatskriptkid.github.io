@@ -250,6 +250,11 @@
             <td class="fmt">NVFP4 (vLLM)</td>
           </tr>
           <tr>
+            <td class="model">Qwen3.8-Flash-Next</td>
+            <td class="size">122.6 GiB</td>
+            <td class="fmt">NVFP4-DQ6_K (Basalt)</td>
+          </tr>
+          <tr>
             <td class="model">Qwen3.8-27B-NEO-CODER-Q5_K_M</td>
             <td class="size">19.7 GiB</td>
             <td class="fmt">GGUF Q5_K_M (llama.cpp)</td>
@@ -370,6 +375,105 @@ GGML_CUDA_ENABLE_UNIFIED_MEMORY=0</pre>
   --threads 8 \
   --threads-batch 8 \
   --jinja</pre>
+
+    <h3>Basalt 0.7.1</h3>
+    <p class="note">Текущий <code>basalt_config.json</code>, version 2. Командная строка перекрывает файл. Ключ API в файл не входит: для адреса <code>0.0.0.0</code> он задаётся только при запуске.</p>
+    <p class="label">Конфиг</p>
+    <pre>{
+  "version": 2,
+  "models": [{
+    "alias": "local-coder",
+    "model": "../../models/Qwen3.8-Flash-Next-Basalt/Qwen3.8-FN-NVFP4-DQ6_K.basalt",
+    "gpu": "0,1",
+    "gpu-mode": "peer",
+    "kv": "int8",
+    "max-context": 262144,
+    "max-running": 1
+  }],
+  "server": {
+    "host": "0.0.0.0",
+    "port": 8080,
+    "allowed-host": ["*"]
+  }
+}</pre>
+    <p class="label">Что из этого получается на процессе</p>
+    <pre>basalt --serve \
+  --model Qwen3.8-FN-NVFP4-DQ6_K.basalt \
+  --alias local-coder \
+  --gpu 0,1 \
+  --gpu-mode peer \
+  --kv int8 \
+  --max-context 262144 \
+  --max-running 1 \
+  --grammar on</pre>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Поле</th>
+            <th>В конфиге</th>
+            <th>Что делает</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="comp">alias</td>
+            <td class="mono">local-coder</td>
+            <td>Имя, которое API отдаёт в <code>/v1/models</code>. OpenCode ходит на этот alias.</td>
+          </tr>
+          <tr>
+            <td class="comp">model</td>
+            <td class="mono">Qwen3.8-FN-NVFP4-DQ6_K.basalt</td>
+            <td>Файл весов Flash-Next. Движок, токенизатор и sampling берутся из него.</td>
+          </tr>
+          <tr>
+            <td class="comp">gpu</td>
+            <td class="mono">0,1</td>
+            <td>Обе RTX 5060 Ti. Первая в списке, карта 0, основная.</td>
+          </tr>
+          <tr>
+            <td class="comp">gpu-mode</td>
+            <td class="mono">peer</td>
+            <td>Карта 0 считает каждый слой, карта 1 помогает. У того же флага есть split (слои делятся), tensor и pool (реплика на каждой карте).</td>
+          </tr>
+          <tr>
+            <td class="comp">kv</td>
+            <td class="mono">int8</td>
+            <td>Квант KV-кэша.</td>
+          </tr>
+          <tr>
+            <td class="comp">max-context</td>
+            <td class="mono">262144</td>
+            <td>Окно контекста в токенах.</td>
+          </tr>
+          <tr>
+            <td class="comp">max-running</td>
+            <td class="mono">1</td>
+            <td>Один запрос в работе. Остальные стоят в очереди и заходят, когда пул освобождается.</td>
+          </tr>
+          <tr>
+            <td class="comp">kv-pool</td>
+            <td>не задан</td>
+            <td>По умолчанию включён. Ячейки KV берутся из общего пула по мере роста беседы. При одном слоте пул держит одну беседу на весь <code>max-context</code>.</td>
+          </tr>
+          <tr>
+            <td class="comp">grammar</td>
+            <td>не задан</td>
+            <td>По умолчанию включён, поэтому процесс стартует с <code>--grammar on</code>. Tool call и JSON response format держатся грамматикой движка.</td>
+          </tr>
+          <tr>
+            <td class="comp">host / port</td>
+            <td class="mono">0.0.0.0:8080</td>
+            <td>Слушает сеть. <code>127.0.0.1</code> был бы только эта машина.</td>
+          </tr>
+          <tr>
+            <td class="comp">allowed-host</td>
+            <td class="mono">*</td>
+            <td>Проверка заголовка Host выключена.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
   </div>
 </body>
